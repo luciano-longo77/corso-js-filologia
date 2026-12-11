@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I grafici del corpus · Settimana 7</title>
+<style>
+  /* I colori stanno qui, nelle variabili: il tema scuro cambia solo le variabili. */
+  :root { --fondo:#fbfaf7; --carta:#fff; --testo:#1f2328; --tenue:#5b6470; --bordo:#e3e0d8;
+          --accento:#7b2d3b; --barra:#6b7c93; --pen1:#3f6fb0; --pen2:#b5475b;
+          --cambia:#d9822b; --neutro:#8c8c8c; --griglia:#d8d4ca; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo:#16181c; --carta:#1d2026; --testo:#e6e6e6; --tenue:#a0a7b2; --bordo:#30343c;
+            --accento:#e48a9a; --barra:#8fa3bf; --pen1:#7ea6dd; --pen2:#e48a9a;
+            --cambia:#f0a050; --neutro:#9aa0a8; --griglia:#3a3f48; }
+  }
+  body { margin:0; background:var(--fondo); color:var(--testo); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:24px 18px 80px; }
+  h1 { font:600 1.6em Georgia, serif; margin:0 0 .2em; }
+  h2 { font:600 1.2em Georgia, serif; margin:0 0 .4em; }
+  section { background:var(--carta); border:1px solid var(--bordo); border-radius:10px; padding:14px 16px; margin:18px 0; }
+  .tenue { color:var(--tenue); font-size:.9em; }
+  .comandi { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:6px 0 10px; }
+  select, button { font:inherit; font-size:14px; padding:5px 10px; border-radius:8px; border:1px solid var(--bordo);
+                   background:var(--carta); color:var(--testo); }
+  button { cursor:pointer; } button:hover { border-color:var(--accento); }
+  button:disabled { opacity:.5; cursor:default; }
+  .figura { overflow-x:auto; }
+  .avviso { background:color-mix(in srgb, var(--cambia) 18%, var(--carta)); border-radius:8px; padding:8px 12px; }
+  .legenda { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--tenue); margin-top:6px; }
+  .legenda span::before { content:""; display:inline-block; width:12px; height:12px; border-radius:2px;
+                          margin-right:5px; vertical-align:-1px; background:var(--c); opacity:var(--o, 1); }
+
+  /* I grafici SVG: classi messe da esercizi.js, colori decisi qui. */
+  svg.grafico { max-width:100%; height:auto; color:var(--testo); }
+  .grafico text { fill:currentColor; font:12px system-ui, sans-serif; }
+  .grafico .asse text, .grafico text.numero, .grafico text.anno { fill:var(--tenue); font-size:11px; }
+  .grafico text.sigla { font-weight:600; }
+  .barra { fill:var(--barra); } .barra:hover { fill-opacity:.75; }
+  .barra.mano-pen1 { fill:var(--pen1); } .barra.mano-pen2 { fill:var(--pen2); }
+  .cella.base { fill:var(--neutro); fill-opacity:.35; }
+  .cella.uguale { fill:var(--neutro); fill-opacity:.12; }
+  .cella.cambia { fill:var(--cambia); }
+  .cella:hover { stroke:currentColor; }
+  line.anno { stroke:var(--griglia); }
+  .evento { fill:var(--pen1); } .evento.intervallo, .evento.anno, .evento.mese { fill-opacity:.45; stroke:var(--pen1); }
+</style>
+</head>
+<body>
+<main>
+  <h1>I grafici del corpus</h1>
+  <p class="tenue">Settimana 7 · Disegnare con SVG. Questa pagina usa le funzioni del tuo
+    <code>esercizi.js</code>: un grafico compare quando hai scritto le funzioni che gli servono.
+    <span id="sorgente"></span></p>
+
+  <section>
+    <h2>Interventi per file</h2>
+    <p class="tenue">Aggiunte più cassature codificate (<code>&lt;add&gt;</code> + <code>&lt;del&gt;</code>), dal catalogo. Il file didattico è escluso.</p>
+    <div class="comandi"><button data-scarica="barre-file" disabled>Scarica SVG</button></div>
+    <div class="figura" id="barre-file"></div>
+  </section>
+
+  <section>
+    <h2>Interventi per mano</h2>
+    <p class="tenue">Somma su tutto il corpus. AuIn5 non dichiara <code>@hand</code>: i suoi interventi qui non compaiono.</p>
+    <div class="comandi"><button data-scarica="barre-mani" disabled>Scarica SVG</button></div>
+    <div class="figura" id="barre-mani"></div>
+  </section>
+
+  <section>
+    <h2>La mappa dei versi</h2>
+    <div class="comandi">
+      <label>File <select id="file-mappa"></select></label>
+      <button data-scarica="mappa" disabled>Scarica SVG</button>
+    </div>
+    <p class="tenue" id="nota-mappa"></p>
+    <div class="figura" id="catena"></div>
+    <div class="figura" id="mappa"></div>
+    <div class="legenda">
+      <span style="--c:var(--neutro); --o:.35">prima fase</span>
+      <span style="--c:var(--cambia)">la fase cambia il verso</span>
+      <span style="--c:var(--neutro); --o:.12">nessun cambiamento</span>
+    </div>
+    <h2 style="margin-top:14px">Quanti versi cambia ogni fase</h2>
+    <div class="comandi"><button data-scarica="cambi" disabled>Scarica SVG</button></div>
+    <div class="figura" id="cambi"></div>
+  </section>
+
+  <section>
+    <h2>La linea del tempo</h2>
+    <p class="tenue">Le date del catalogo: un punto per una data al giorno, una barra per un mese, un anno o un intervallo.</p>
+    <div class="comandi"><button data-scarica="tempo" disabled>Scarica SVG</button></div>
+    <div class="figura" id="tempo"></div>
+  </section>
+</main>
+
+<script type="module">
+  import { CATALOGO } from "../../dati/catalogo.js";
+  import { caricaTEI, firmaVerso } from "./aiuti.js";
+
+  // ?soluzioni nell'indirizzo: usa le soluzioni invece dei tuoi esercizi.
+  const conSoluzioni = new URLSearchParams(location.search).has("soluzioni");
+  const es = await import(conSoluzioni ? "./soluzioni.js" : "./esercizi.js");
+  document.querySelector("#sorgente").textContent = conSoluzioni
+    ? "(Adesso sta usando soluzioni.js.)" : "(Per vedere i grafici delle soluzioni aggiungi ?soluzioni all'indirizzo.)";
+
+  // Il CSS che viaggia dentro i file scaricati: lì non ci sono le variabili della pagina.
+  const CSS_FILE = `
+    svg { background: #fff; color: #1f2328; }
+    text { fill: currentColor; font: 12px system-ui, sans-serif; }
+    .barra { fill: #6b7c93; } .barra.mano-pen1 { fill: #3f6fb0; } .barra.mano-pen2 { fill: #b5475b; }
+    .cella.base { fill: #8c8c8c; fill-opacity: .35; } .cella.uguale { fill: #8c8c8c; fill-opacity: .12; }
+    .cella.cambia { fill: #d9822b; }
+    line.anno { stroke: #d8d4ca; }
+    .evento { fill: #3f6fb0; } .evento.intervallo, .evento.anno, .evento.mese { fill-opacity: .45; stroke: #3f6fb0; }`;
+
+  const disegnati = {};   // id del contenitore → l'ultimo <svg> disegnato lì
+
+  // Disegna un grafico nel contenitore; se l'esercizio non è ancora scritto, lo dice.
+  function mostra(id, giorno, disegna) {
+    const contenitore = document.getElementById(id);
+    const pulsante = document.querySelector(`[data-scarica="${id}"]`);
+    try {
+      const svg = disegna();
+      contenitore.replaceChildren(svg);
+      disegnati[id] = svg;
+      if (pulsante) pulsante.disabled = false;
+    } catch (errore) {
+      const p = document.createElement("p");
+      p.className = "avviso";
+      p.textContent = errore.message === "tocca a te"
+        ? `Questo grafico comparirà quando avrai scritto gli esercizi del giorno ${giorno}.`
+        : `Il grafico non si disegna: ${errore.name}: ${errore.message} (dettagli nella console, F12).`;
+      if (errore.message !== "tocca a te") console.error(errore);
+      contenitore.replaceChildren(p);
+      delete disegnati[id];
+      if (pulsante) pulsante.disabled = true;
+    }
+  }
+
+  // Salvare un SVG come file: un Blob, un indirizzo temporaneo, un link con download.
+  function scarica(testo, nomeFile) {
+    const blob = new Blob([testo], { type: "image/svg+xml" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = nomeFile;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  for (const pulsante of document.querySelectorAll("[data-scarica]")) {
+    pulsante.addEventListener("click", () => {
+      const id = pulsante.dataset.scarica;
+      try {
+        scarica(es.svgComeTesto(disegnati[id], CSS_FILE), `${id}.svg`);
+      } catch (errore) {
+        alert(errore.message === "tocca a te"
+          ? "Per scaricare serve svgComeTesto (giorno 5)." : `Errore: ${errore.message}`);
+      }
+    });
+  }
+
+  // 1 e 2: i grafici a barre dal catalogo.
+  mostra("barre-file", 3, () => es.graficoBarre(es.datiInterventi(CATALOGO), { titolo: "Interventi per file" }));
+  mostra("barre-mani", 3, () => es.graficoBarre(es.datiMani(CATALOGO), { titolo: "Interventi per mano", larghezza: 320 }));
+
+  // 3: la mappa dei versi del file scelto.
+  const scelta = document.querySelector("#file-mappa");
+  for (const voce of [...CATALOGO].reverse()) {      // il file didattico per primo
+    scelta.add(new Option(`${voce.id}${voce.didattico ? " (didattico, testo leggibile)" : ""}`, voce.id));
+  }
+  async function disegnaMappa() {
+    const voce = CATALOGO.find(v => v.id === scelta.value);
+    document.querySelector("#nota-mappa").textContent = voce.didattico
+      ? "Confronto dei testi di lettura (testoVerso). Passa il mouse su una cella per leggere il verso."
+      : "Specimen con testo oscurato: confronto della struttura dell'apparato (firmaVerso).";
+    let doc;
+    try {
+      doc = await caricaTEI(new URL(`../../dati/${voce.file}`, import.meta.url));
+    } catch (errore) {
+      document.querySelector("#mappa").textContent = `Non riesco a caricare ${voce.file}: ${errore.message}`;
+      return;
+    }
+    const confronto = voce.didattico ? undefined : firmaVerso;   // undefined: il valore predefinito, testoVerso
+    let matrice = null;
+    const sigle = [...voce.fasi.filter(f => f.id !== "txt-c"), ...voce.fasi.filter(f => f.id === "txt-c")].map(f => f.sigla);
+    mostra("catena", 1, () => es.catenaFasi(sigle));
+    mostra("mappa", 4, () => {
+      matrice = es.matriceVersi(doc, confronto);
+      const svg = es.mappaVersi(matrice);
+      svg.style.width = `${Number(svg.getAttribute("width")) * 1.5}px`;   // le celle sono piccole: ingrandisco
+      return svg;
+    });
+    mostra("cambi", 4, () => es.graficoBarre(es.contaCambiamenti(matrice ?? es.matriceVersi(doc, confronto)),
+                                              { titolo: `Versi cambiati per fase · ${voce.id}`, larghezza: 360, altezza: 200 }));
+  }
+  scelta.addEventListener("change", disegnaMappa);
+  await disegnaMappa();
+
+  // 4: la linea del tempo.
+  mostra("tempo", 5, () => es.lineaDelTempo(CATALOGO.map(v => ({ etichetta: v.id, data: v.data }))));
+</script>
+</body>
+</html>

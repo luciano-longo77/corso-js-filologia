@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualizzatore degli Scartafacci</title>
+<link rel="stylesheet" href="visualizzatore.css">
+</head>
+<!-- data-dati: la cartella con catalogo.json e i file XML, relativa a questa pagina.
+     Se pubblichi il visualizzatore altrove (GitHub Pages), cambi solo questo. -->
+<body data-dati="../../dati/">
+<header class="testata">
+  <div>
+    <h1>Visualizzatore degli Scartafacci</h1>
+    <p class="sottotitolo">Fasi, apparato e grafici dei file TEI dell'edizione · corso JavaScript, settimana 8</p>
+  </div>
+  <div class="comandi">
+    <label class="pulsante-file">Apri un file TEI dal computer
+      <input type="file" id="apri-file" accept=".xml,.tei,application/xml,text/xml" multiple>
+    </label>
+    <label>Testo
+      <select id="modo">
+        <option value="lettura">di lettura</option>
+        <option value="diplomatico">diplomatico</option>
+      </select>
+    </label>
+    <label>Grafico
+      <select id="grafico">
+        <option value="mani">interventi per mano</option>
+        <option value="mappa">mappa dei versi</option>
+        <option value="corpus">luoghi varianti nel corpus</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<div id="avvisi" aria-live="polite"></div>
+
+<div class="impaginato">
+  <nav class="colonna" aria-label="Catalogo">
+    <h2>Catalogo</h2>
+    <ul id="catalogo" class="catalogo"></ul>
+    <p class="tenue piccolo">Puoi anche trascinare un file TEI in questa pagina.</p>
+  </nav>
+
+  <main id="principale">
+    <section id="scheda" class="scheda" aria-label="Scheda del file"></section>
+    <div id="fasi" class="fasi" role="group" aria-label="Fasi"></div>
+    <div class="due-colonne">
+      <section aria-label="Testo della fase">
+        <div id="testo" class="testo"></div>
+      </section>
+      <section aria-label="Note">
+        <h3>Note</h3>
+        <ol id="note" class="note"></ol>
+      </section>
+    </div>
+    <section aria-label="Grafico" class="riquadro-grafico">
+      <div id="grafico-area"></div>
+    </section>
+  </main>
+</div>
+
+<div id="rilascio" class="rilascio" hidden>Rilascia qui il file TEI: resta sul tuo computer.</div>
+
+<footer class="piede">
+  <details id="officina">
+    <summary>Officina: i pezzi del visualizzatore</summary>
+    <div id="officina-elenco"></div>
+  </details>
+</footer>
+
+<script>
+  // Script normale (non modulo): gira anche aprendo la pagina con un doppio clic,
+  // e in quel caso spiega che serve il server.
+  if (location.protocol === "file:") {
+    document.getElementById("avvisi").innerHTML = '<div class="avviso errore">Hai aperto la pagina con un ' +
+      'doppio clic: così il browser non carica i moduli JavaScript. Accendi il server dalla cartella del corso ' +
+      '(<code>python3 strumenti/server.py</code>) e apri ' +
+      '<code>http://localhost:8000/moduli/08-visualizzatore/visualizzatore.html</code>.</div>';
+  }
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FILE DI PROVA della settimana 8. I due componimenti sono INVENTATI per il corso:
+     non sono di Attilio Bertolucci. Il file imita la forma di un master integrale
+     dell'edizione: più <div>, una carta con la sola segnatura, versi dentro i <rdg>,
+     <rdg> vuoti, nessun @varSeq, una fase (T1) senza Tb1, una mano sola dichiarata. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="Prova8" xml:lang="it">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Due fogli</title>
+         </titleStmt>
+         <publicationStmt><p>File di prova del corso JavaScript.</p></publicationStmt>
+         <sourceDesc>
+            <msDesc xml:id="ms-Prova8">
+               <msIdentifier>
+                  <settlement>Parma</settlement>
+                  <idno>Busta 0, fascicolo 8</idno>
+               </msIdentifier>
+               <msContents>
+                  <msItem n="I"><locus>c. 1r</locus><title>Due fogli</title>
+                     <incipit>Sul tavolo restano due fogli</incipit></msItem>
+                  <msItem n="II"><locus>c. 1v</locus><title>senza titolo</title>
+                     <incipit>Piove sul cortile</incipit></msItem>
+               </msContents>
+               <history><origin><p>Senza data, <origDate>forse 1933</origDate>.</p></origin></history>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <variantEncoding method="parallel-segmentation" location="internal"/>
+      </encodingDesc>
+      <profileDesc>
+         <handNotes>
+            <handNote xml:id="pen1" medium="inchiostro-blu" scribe="autore"/>
+         </handNotes>
+      </profileDesc>
+   </teiHeader>
+   <text>
+      <front>
+         <div>
+            <listWit>
+               <witness xml:id="txt-c">Tc, testo critico</witness>
+               <witness xml:id="txt-1">Tb0, prima stesura</witness>
+               <witness xml:id="txt-2">T1, revisione</witness>
+            </listWit>
+         </div>
+      </front>
+      <body>
+         <div>
+            <head>
+               <fw type="sig" place="margin-topright">8
+                  <note type="physical">Numerazione a matita dell'archivio.</note>
+               </fw>
+               <lb/>
+            </head>
+         </div>
+
+         <div type="poem" n="I">
+            <head>
+               <app>
+                  <rdg wit="#txt-c #txt-2">Due fogli</rdg>
+                  <rdg wit="#txt-1"/>
+                  <note type="critical">Il titolo è aggiunto nella revisione.</note>
+               </app>
+            </head>
+            <lg type="stanza" n="1">
+               <lg type="tercet">
+                  <l n="1">Sul tavolo restano due fogli<lb/></l>
+                  <l n="2">e <app>
+                        <rdg wit="#txt-1">una</rdg>
+                        <rdg wit="#txt-2 #txt-c"><subst><del rend="overstrike" hand="#pen1">una</del><add place="above" hand="#pen1">la</add></subst></rdg>
+                     </app> penna che non chiude<lb/></l>
+                  <l n="3">
+                     <app>
+                        <rdg wit="#txt-1 #txt-2"/>
+                        <rdg wit="#txt-c">il conto dei giorni.</rdg>
+                        <note type="critical">Il verso è lasciato in bianco dall'autore; lo si completa dall'altro foglio.</note>
+                     </app>
+                     <lb/>
+                  </l>
+               </lg>
+            </lg>
+         </div>
+
+         <div type="poem" n="II">
+            <head>
+               <app>
+                  <rdg wit="#txt-c">[Piove]</rdg>
+                  <rdg wit="#txt-1 #txt-2"/>
+               </app>
+            </head>
+            <app>
+               <rdg wit="#txt-1"><l n="1">Piove sul cortile e sulle scale</l></rdg>
+               <rdg wit="#txt-2 #txt-c"><l n="1">Piove sul cortile, sulle scale</l></rdg>
+            </app>
+            <app>
+               <rdg wit="#txt-1"><l n="2">e nessuno <unclear>passa</unclear>.</l></rdg>
+            </app>
+            <l n="3">Domani sarà asciutto.</l>
+            <ab type="colophon">Parma</ab>
+         </div>
+      </body>
+   </text>
+</TEI>

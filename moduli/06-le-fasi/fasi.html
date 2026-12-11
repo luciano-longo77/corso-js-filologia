@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leggere le fasi · Settimana 6</title>
+<style>
+  :root { --fondo:#fbfaf7; --carta:#fff; --testo:#1f2328; --tenue:#5b6470; --bordo:#e3e0d8;
+          --accento:#7b2d3b; --cassato:#b42318; --aggiunto:#2f6b3f; --matita:#6b6f76; --luogo:#fff3c4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo:#16181c; --carta:#1d2026; --testo:#e6e6e6; --tenue:#a0a7b2; --bordo:#30343c;
+            --accento:#e48a9a; --cassato:#ff8a80; --aggiunto:#7fd39a; --matita:#b4b9c2; --luogo:#3a3420; }
+  }
+  body { margin:0; background:var(--fondo); color:var(--testo); font:17px/1.6 system-ui, sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:20px 18px 60px; }
+  h1 { font:600 1.5em Georgia, serif; margin:0 0 .2em; }
+  .comandi { display:flex; flex-wrap:wrap; gap:12px; align-items:center; background:var(--carta);
+             border:1px solid var(--bordo); border-radius:10px; padding:12px 14px; margin:14px 0; }
+  select { font:inherit; font-size:15px; padding:5px 8px; border-radius:8px; border:1px solid var(--bordo);
+           background:var(--carta); color:var(--testo); }
+  fieldset { border:0; margin:0; padding:0; display:flex; gap:10px; }
+  #stato { color:var(--tenue); min-height:1.6em; }
+  #stato.errore { color:var(--cassato); white-space:pre-wrap; }
+  .colonne { display:grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap:20px; }
+  @media (max-width: 760px) { .colonne { grid-template-columns: 1fr; } }
+  #testo, #storia { background:var(--carta); border:1px solid var(--bordo); border-radius:10px; padding:6px 18px 16px; }
+  #testo h2 { font:600 1.3em Georgia, serif; }
+  ol.versi { padding-left:2.6em; font-family:Georgia, serif; }
+  ol.versi li { cursor:pointer; padding:1px 4px; border-radius:4px; }
+  ol.versi li:hover, ol.versi li.scelto { background:var(--luogo); }
+  ol.versi li::marker { content: attr(data-n) "  "; color:var(--tenue); font-size:.8em; }
+  small.nota { display:block; color:var(--tenue); font:13px/1.4 system-ui, sans-serif; margin:2px 0 6px; }
+  .nascondi-note small.nota { display:none; }
+  /* i segni del testo diplomatico */
+  .luogo { border-bottom:2px solid var(--accento); }
+  del { color:var(--cassato); text-decoration-thickness:2px; }
+  ins { color:var(--aggiunto); text-decoration:none; vertical-align:.25em; font-size:.85em; margin-left:.15em; }
+  [data-mano="pen2"] { color:var(--matita); font-style:italic; }
+  .integrazione { font-style:italic; }
+  .incerto { text-decoration:underline dotted; }
+  .ripasso { font-weight:700; }
+  .sic::after { content:" [sic]"; font-size:.75em; color:var(--tenue); }
+  .spazio, .lacuna { color:var(--tenue); letter-spacing:.1em; }
+  .legenda { font-size:14px; color:var(--tenue); }
+  #storia h3 { font-size:1em; }
+  #storia dt { font-weight:600; margin-top:8px; }
+  #storia dd { margin:0 0 0 1em; font-family:Georgia, serif; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Leggere le fasi</h1>
+  <p class="legenda">Settimana 6 · la pagina usa le funzioni del tuo <code>esercizi.js</code>
+    (con <code>?soluzioni</code> nell'indirizzo, quelle di <code>soluzioni.js</code>).</p>
+
+  <div class="comandi">
+    <label>File <select id="file"></select></label>
+    <label>Fase <select id="fase"></select></label>
+    <fieldset>
+      <legend class="legenda">Modo</legend>
+      <label><input type="radio" name="modo" value="lettura" checked> lettura</label>
+      <label><input type="radio" name="modo" value="diplomatico"> diplomatico</label>
+    </fieldset>
+    <label><input type="checkbox" id="note" checked> note</label>
+  </div>
+  <p id="stato" role="status" class="errore">Se leggi questa frase, la pagina non è partita. Di solito è perché
+    l'hai aperta con un doppio clic: accendi il server dalla cartella del corso
+    (python3 strumenti/server.py) e apri
+    http://localhost:8000/moduli/06-le-fasi/fasi.html. Se il server è acceso, apri la console (F12).</p>
+
+  <div class="colonne">
+    <section id="testo" aria-live="polite"></section>
+    <aside id="storia">
+      <h3>Storia del verso</h3>
+      <p class="legenda">Clicca un verso per vedere come cambia da una fase all'altra.</p>
+    </aside>
+  </div>
+  <p class="legenda">Diplomatico: <del>cassato</del> · <ins>aggiunto</ins> ·
+    <span data-mano="pen2">a matita</span> · <span class="luogo">luogo variante</span> ·
+    <span class="integrazione">[integrazione]</span> · <span class="incerto">lettura incerta</span> ·
+    <span class="ripasso">ripassato</span> · <span class="spazio">___</span> spazio bianco</p>
+</main>
+
+<script type="module">
+  import { CATALOGO } from "../../dati/catalogo.js";
+
+  const $ = s => document.querySelector(s);
+  const usaSoluzioni = new URLSearchParams(location.search).has("soluzioni");
+  const es = await import(usaSoluzioni ? "./soluzioni.js" : "./esercizi.js");
+
+  let doc = null;                 // il documento TEI aperto
+  const storiaIniziale = Array.from($("#storia").childNodes);   // per rimetterla quando cambia il file
+
+  function avvisa(testo, errore = false) {
+    $("#stato").textContent = testo;
+    $("#stato").classList.toggle("errore", errore);
+  }
+
+  // Esegue una funzione degli esercizi; se non è ancora scritta, lo dice.
+  function chiama(fn) {
+    try {
+      return fn();
+    } catch (e) {
+      if (e.message === "tocca a te") {
+        avvisa("Una funzione degli esercizi non è ancora scritta (tocca a te). " +
+               "Completa gli esercizi della settimana, oppure apri la pagina con ?soluzioni alla fine dell'indirizzo.", true);
+      } else {
+        avvisa("Errore nel codice: " + e.message + "\n(apri la console, F12, per i dettagli)", true);
+        console.error(e);
+      }
+      return null;
+    }
+  }
+
+  async function apri(nomeFile) {
+    avvisa("Carico " + nomeFile + "…");
+    try {
+      const risposta = await fetch(new URL("../../dati/" + nomeFile, import.meta.url));
+      if (!risposta.ok) throw new Error(`${risposta.status} ${risposta.statusText}`);
+      const nuovo = new DOMParser().parseFromString(await risposta.text(), "application/xml");
+      if (nuovo.getElementsByTagName("parsererror").length) throw new Error("il file non è XML ben formato");
+      doc = nuovo;
+    } catch (e) {
+      avvisa(`Non riesco ad aprire ${nomeFile}: ${e.message}`, true);
+      return;
+    }
+    avvisa("");
+    $("#testo").replaceChildren();
+    $("#storia").replaceChildren(...storiaIniziale);
+    const elenco = chiama(() => es.fasi(doc));
+    const scelta = $("#fase");
+    scelta.replaceChildren();
+    if (elenco === null) return;
+    for (const f of elenco) scelta.append(new Option(`${f.sigla} · ${f.descrizione}`, f.id));
+    // si parte dalla prima stesura, se c'è
+    const prima = chiama(() => es.ordineGenetico(elenco));
+    if (prima && prima.length) scelta.value = prima[0];
+    disegna();
+  }
+
+  function disegna() {
+    if (doc === null) return;
+    const modo = document.querySelector("input[name=modo]:checked").value;
+    const fatto = chiama(() => { es.mostraFase($("#testo"), doc, $("#fase").value, modo); return true; });
+    $("#testo").classList.toggle("nascondi-note", !$("#note").checked);
+    if (fatto) avvisa(`${$("#testo").querySelectorAll("ol.versi > li").length} versi in questa fase.`);
+  }
+
+  function mostraStoria(n) {
+    const storia = chiama(() => es.storiaDelVerso(doc, n));
+    if (storia === null) return;
+    const titolo = document.createElement("h3");
+    titolo.textContent = `Storia del v. ${n}`;
+    const dl = document.createElement("dl");
+    for (const tappa of storia) {
+      const dt = document.createElement("dt");
+      dt.textContent = tappa.fasi.join(", ");
+      const dd = document.createElement("dd");
+      dd.textContent = tappa.testo === null ? "(il verso non c'è)" : (tappa.testo || "(verso vuoto)");
+      dl.append(dt, dd);
+    }
+    $("#storia").replaceChildren(titolo, dl);
+  }
+
+  // Il menu dei file: tutti quelli del catalogo; si parte da esempio.xml.
+  for (const voce of CATALOGO) {
+    $("#file").append(new Option(`${voce.titolo} (${voce.id})`, voce.file));
+  }
+  $("#file").value = "esempio.xml";
+
+  $("#file").addEventListener("change", () => apri($("#file").value));
+  $("#fase").addEventListener("change", disegna);
+  for (const radio of document.querySelectorAll("input[name=modo]")) radio.addEventListener("change", disegna);
+  $("#note").addEventListener("change", disegna);
+  // delega: un solo ascoltatore per tutti i versi, anche quelli disegnati dopo
+  $("#testo").addEventListener("click", evento => {
+    const li = evento.target.closest("li[data-n]");
+    if (!li) return;
+    for (const altro of $("#testo").querySelectorAll("li.scelto")) altro.classList.remove("scelto");
+    li.classList.add("scelto");
+    mostraStoria(li.dataset.n);
+  });
+
+  avvisa("");                     // la pagina è partita: via l'avviso iniziale
+  apri($("#file").value);
+</script>
+</body>
+</html>

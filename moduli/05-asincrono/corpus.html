@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il corpus · Settimana 5 · Corso JavaScript</title>
+<style>
+  :root { --fondo:#fbfaf7; --carta:#fff; --testo:#1f2328; --tenue:#5b6470; --bordo:#e3e0d8;
+          --accento:#7b2d3b; --ok:#2f7d4f; --ko:#b42318; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo:#16181c; --carta:#1d2026; --testo:#e6e6e6; --tenue:#a0a7b2; --bordo:#30343c;
+            --accento:#e48a9a; --ok:#6cc58f; --ko:#ff8a80; }
+  }
+  body { margin:0; background:var(--fondo); color:var(--testo); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:24px 18px 80px; }
+  h1 { font:600 1.5em Georgia, serif; margin:0 0 .3em; }
+  .tenue { color:var(--tenue); font-size:.9em; }
+  .comandi { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:var(--carta);
+             border:1px solid var(--bordo); border-radius:10px; padding:12px 14px; margin:16px 0; }
+  button { font:inherit; padding:6px 14px; border-radius:8px; border:1px solid var(--accento);
+           background:var(--accento); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  label { display:flex; gap:6px; align-items:center; }
+  /* lo stato del caricamento: il colore dipende da data-stato */
+  #stato { min-height:1.5em; padding:8px 12px; border-radius:8px; margin:12px 0; }
+  #stato:empty { display:none; }
+  #stato[data-stato="caricamento"] { background:#fff3c4; color:#3d3000; }
+  #stato[data-stato="errore"] { background:#fde8e6; color:#5c0f08; }
+  #riepilogo:empty { display:none; }
+  table { border-collapse:collapse; width:100%; background:var(--carta); margin:12px 0; }
+  th, td { border:1px solid var(--bordo); padding:6px 8px; text-align:left; }
+  td.numero { text-align:right; font-variant-numeric:tabular-nums; }
+  .corrisponde { color:var(--ok); } .differisce { color:var(--ko); font-weight:600; }
+  #errori li { color:var(--ko); }
+  .avviso { background:#fff3c4; color:#3d3000; border-radius:8px; padding:10px 14px; margin:12px 0; }
+  code, pre { font:14px ui-monospace, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Il corpus degli «Scartafacci»</h1>
+  <p class="tenue">Settimana 5 · la pagina carica <code>catalogo.json</code> e i sette file TEI con le
+    funzioni del tuo <code id="fonte">esercizi.js</code>, poi confronta ogni file con il catalogo.</p>
+
+  <div id="avviso-file"></div>
+
+  <div class="comandi">
+    <button id="carica" type="button">Carica il corpus</button>
+    <label><input type="checkbox" id="mancante"> aggiungi un file che non esiste</label>
+    <label><input type="checkbox" id="rotto"> aggiungi un file non ben formato</label>
+    <label><input type="checkbox" id="lento"> rallenta (aspetta 1 secondo)</label>
+  </div>
+
+  <p id="stato" role="status"></p>
+  <p id="riepilogo"></p>
+
+  <table id="tabella" hidden>
+    <thead>
+      <tr><th>id</th><th>titolo</th><th>fasi</th><th>versi</th><th>luoghi</th><th>catalogo</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <ul id="errori"></ul>
+</main>
+
+<script>
+  // Script classico (non modulo): funziona anche con la pagina aperta con un doppio clic,
+  // e in quel caso spiega che cosa fare.
+  if (location.protocol === "file:") {
+    const avviso = document.createElement("div");
+    avviso.className = "avviso";
+    avviso.append("Hai aperto la pagina con un doppio clic (indirizzo file://): così il browser non " +
+      "lascia caricare né esercizi.js né i file dei dati. Accendi il server dalla cartella del corso " +
+      "(python3 strumenti/server.py) e apri ",
+      Object.assign(document.createElement("code"), { textContent: "http://localhost:8000/moduli/05-asincrono/corpus.html" }),
+      ". Nella console (F12) trovi l'errore che il browser ha dato.");
+    document.getElementById("avviso-file").append(avviso);
+  }
+</script>
+
+<script type="module">
+  // Quale file usare: i tuoi esercizi oppure, con ?soluzioni nell'indirizzo, le soluzioni.
+  const usaSoluzioni = new URLSearchParams(location.search).has("soluzioni");
+  const nomeFile = usaSoluzioni ? "soluzioni.js" : "esercizi.js";
+  document.querySelector("#fonte").textContent = nomeFile;
+  const es = await import(`./${nomeFile}`);
+
+  // Gli indirizzi dei dati, calcolati a partire da questo file (vedi il giorno 4).
+  const CARTELLA_DATI = new URL("../../dati/", import.meta.url);
+  const URL_CATALOGO = new URL("catalogo.json", CARTELLA_DATI);
+
+  const pulsante = document.querySelector("#carica");
+  const stato = document.querySelector("#stato");
+  const riepilogo = document.querySelector("#riepilogo");
+  const tabella = document.querySelector("#tabella");
+  const corpoTabella = document.querySelector("#tabella tbody");
+  const elencoErrori = document.querySelector("#errori");
+
+  // Una cella di tabella con un testo (textContent: niente HTML interpretato).
+  function cella(testo, classe = "") {
+    const td = document.createElement("td");
+    td.textContent = testo;
+    if (classe) td.className = classe;
+    return td;
+  }
+
+  // La riga della tabella per una scheda, confrontata con la voce del catalogo.
+  function riga(scheda, voce) {
+    const tr = document.createElement("tr");
+    let verdetto = "non è nel catalogo", classe = "differisce";
+    if (voce) {
+      const uguali = voce.fasi.length === scheda.fasi && voce.versi === scheda.versi && voce.luoghi === scheda.luoghi;
+      verdetto = uguali ? "✓ corrisponde" : "≠ differisce";
+      classe = uguali ? "corrisponde" : "differisce";
+    }
+    tr.append(cella(scheda.id), cella(scheda.titolo), cella(scheda.fasi, "numero"),
+              cella(scheda.versi, "numero"), cella(scheda.luoghi, "numero"), cella(verdetto, classe));
+    return tr;
+  }
+
+  // Che cosa fare se una funzione degli esercizi non è ancora scritta.
+  function spiegaDaFare() {
+    stato.dataset.stato = "errore";
+    stato.textContent = "Una delle funzioni che servono alla pagina non è ancora scritta (tocca a te). " +
+      "Servono caricaJSON (giorno 3), caricaTEI, indirizziDelCorpus e caricaCorpus (giorno 4), " +
+      "riassumiTEI, caricaConStato e schedeDelCorpus (giorno 5); per «rallenta» anche aspetta (giorno 2). " +
+      "Per vedere la pagina finita, aggiungi ?soluzioni all'indirizzo.";
+  }
+
+  async function caricaIlCorpus() {
+    pulsante.disabled = true;
+    corpoTabella.replaceChildren();
+    elencoErrori.replaceChildren();
+    riepilogo.textContent = "";
+    tabella.hidden = true;
+    const inizio = performance.now();
+    try {
+      const risultato = await es.caricaConStato(stato, async () => {
+        if (document.querySelector("#lento").checked) await es.aspetta(1000);
+        const catalogo = await es.caricaJSON(URL_CATALOGO);
+        const voci = [...catalogo];
+        if (document.querySelector("#mancante").checked) voci.push({ id: "AuIn9", file: "AuIn9.public.xml" });
+        if (document.querySelector("#rotto").checked) voci.push({ id: "rotto", file: "esempio-rotto.xml" });
+        const { schede, errori } = await es.schedeDelCorpus(voci, CARTELLA_DATI);
+        return { catalogo, schede, errori };
+      });
+      if (risultato === null) {                       // caricaConStato ha già scritto l'errore
+        if (stato.textContent.endsWith("tocca a te")) spiegaDaFare();
+        return;
+      }
+      const { catalogo, schede, errori } = risultato;
+      for (const scheda of schede) {
+        corpoTabella.append(riga(scheda, catalogo.find(voce => voce.id === scheda.id)));
+      }
+      tabella.hidden = schede.length === 0;
+      for (const errore of errori) {
+        const li = document.createElement("li");
+        li.textContent = `${errore.url.split("/").at(-1)}: ${errore.messaggio}`;
+        elencoErrori.append(li);
+      }
+      const ms = Math.round(performance.now() - inizio);
+      riepilogo.textContent = `${schede.length} file caricati, ${errori.length} errori, in ${ms} millisecondi.`;
+    } catch (errore) {
+      if (errore.message === "tocca a te") spiegaDaFare();
+      else {
+        stato.dataset.stato = "errore";
+        stato.textContent = `Errore inatteso: ${errore.message} (guarda la console, F12)`;
+        console.error(errore);
+      }
+    } finally {
+      pulsante.disabled = false;
+    }
+  }
+
+  pulsante.addEventListener("click", caricaIlCorpus);
+</script>
+</body>
+</html>
