@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../schema/bertolucci.rng"
+            type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="../schema/bertolucci.isosch.sch"
+            type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<!-- SPECIMEN PUBBLICO — testo-edizione (versi e apparato) OSCURATO (▒).
+     Identificazione (titolo/incipit/explicit) e commento del curatore conservati
+     (diritto di citazione). Generato da build/redact.py dal master privato. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="AuIn5" xml:lang="it">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>A una nuvola</title>
+            <respStmt>
+               <resp>Trascrizione, codifica, annotazioni ed edizione critica a cura di </resp>
+               <name>Luciano Longo.</name>
+            </respStmt>
+         </titleStmt>
+         <publicationStmt>
+            <publisher>Luciano Longo</publisher>
+            <date>2015-2017</date>
+            <availability status="restricted">
+               <p>Questa poesia è riproducibile solo a scopo dimostrativo.</p>
+               <p>Le immagini degli autografi possono essere consultate in modalità off-line. </p>
+            </availability>
+         </publicationStmt>
+         <notesStmt>
+            <note type="critical" anchored="true">
+               <p>Il manoscritto (AuIn5) è conservato presso l’Archivio di Stato di Parma nella sez.
+                  <title>«Poesie inedite degli anni tra le due guerre e del primo dopoguerra»</title>, <idno>Busta II, fascicolo 4</idno>.
+                  La poesia A una nuvola, datata 5 aprile 1932, si presenta su un foglio di carta libero di cm 20,5x30;
+                  il manoscritto presenta in alto a destra il numero 5 scritto a matita. La poesia consta di vv. 28.
+                  L’autografo è vergato con inchiostro nero tranne due interventi a matita: Corri al v. 6 e con al v. 15.
+                  Il testo si presenta molto elaborato; infatti, analizzando la collocazione topografica delle varianti,
+                  i mezzi scrittori e le varianze di inchiostro, è possibile rintracciare all’interno del manoscritto
+                  una prassi di tipo sottrattivo-correttiva, quasi consueta negli autografi inediti di Bertolucci.
+                  In relazione a ciò, all’interno di AuIn5 si possono ricostruire, in un caso, cinque fasi elaborative:
+                  il poeta al v. 6 scrive dapprima Vaghi (fase I) che cassa, e nella stessa riga, con una variante “instaurativa”,
+                  scrive In tua ingannevole forma (fase II), verso che rimpiazza, dopo averlo cassato con inchiostro, con Percorri, (fase III);
+                  anche questa variante viene sostituita con una prima scartata (variante ‘riproposizionale’): Vaghi (IV fase);
+                  il testo trova una stabilizzazione con l’inserimento di Corri in luogo di Vaghi (V fase).
+                  Al v. 23, sono ricostruibili, invece, quattro momenti compositivi (prima del v. 23 Bertolucci cassa un intero verso
+                  Il biondo crine […]); il testo pervenuto a una redazione stabile funziona nel seguente modo: (Quale stasera sei, Aerea/ meraviglia).
+                  Un primo strato di scrittura (I fase) presenta il verso in fieri: (Quale stasera sei, Nell cielo), in cui Bertolucci inserisce una
+                  variante “instaurativa”: cancella Nel cielo e scrive Sei. L’ultimo inserimento riporta il poeta a un ripensamento: cassa Sei (II fase)
+                  e aggiunge Aerea nerea (III fase) e quasi in “diretta” cassa nerea. Dopo questa operazione il verso giunge alla sua stabilizzazione
+                  (IV fase). La tipologia elaborativa sottrattivo-correttiva si rintraccia anche ai v. 7, v. 21, v. 22 e v. 24 in cui
+                  si possono individuare tre fasi redazionali; il v. 7 in una prima stesura era In tua mutevole forma (fase I); verso
+                  che Bertolucci cassa interamente (fase II) scrivendolo con il solo Vaghi (fase III), monoverso che a sua volta viene
+                  corretto con l’aggiunta di una variante “ritrattata” dal verso precedente Sempre in mutevol forma (fase IV). Il v. 21
+                  in una stesura iniziale si presentava nel seguente modo: (I fase) In bianca ninfa d’oro, in cui bianca e d’oro vengono
+                  cassati a inchiostro; in una secondo momento il poeta aggiunge nell’interlinea superiore strana recuperando dalla linea
+                  di scrittura d’oro (fase II); in una fase successiva (fase III) Bertolucci elimina strana e aggiunge, sempre nell’interlinea
+                  superiore, vaga. Il v. 22, che a redazione completata funziona così: Che il vento scompiglia, in una prima fase era nel seguente
+                  modo: Che il bel vento scompiglia, in cui bel dopo esser cassato a inchiostro, viene recuperato; questa redazione del verso
+                  subisce una ulteriore variazione: da Che il bel vento scompiglia si trasforma in Che il giovane vento scompiglia, con giovane
+                  aggiunto nell’interlinea superiore e bel nuovamente cassato. Nella stesura finale del v. 22 Bertolucci preferisce
+                  non aggettivare il vento, infatti cassa giovane. Anche il v. 24 subisce un processo di riscrittura, infatti in un primo
+                  momento il poeta scrive: Dall’aria dolce […] meraviglia, verso che cassa e riscrive in Bianca meraviglia; questo stesso
+                  verso subisce una ulteriore modifica con la sottrazione di Bianca. I v. 16, v. 27, il v. 28 e i versi 18-20 si sono stabilizzati
+                  dopo un duplice processo di riscrittura. Il v. 16 in una prima fase era Adorni il vasti piano […] […] il monte, il verso
+                  viene cassato e riscritto in Proteggi dall’estate un picciol fonte (II fase). I vv. 18-20 si presentavano una prima stesura,
+                  poi cassata a inchiostro, nel seguente modo (Qual’eri questa mane/ Nel fresco e silente tempo/ Ch’è in anni alla levata);
+                  versi riscritti a latere della cassatura. Il v. 27 E varia di consiglio ha avuto, due momenti compositivi: in un primo momento
+                  si presentava nel seguente modo: E cambia di consiglio (I fase), in cui E è scritta a correzione immediata di Che; in un secondo
+                  momento il poeta aggiunge varia nell’interlinea superiore a correzione di cambia: E varia di consiglio (II fase). Il verso finale
+                  in una prima stesura era Quando tu, di valore, bella nube, di colore, Quando viene corretto in Quanto e di valore cassato.
+                  Le aggiunte nell’interlinea al v. 3, al v. 17 e al v. 26 sono da considerarsi successive alla prima stesura e lettura del testo,
+                  quindi sono da valutare come varianti tardive o integrative.</p>
+            </note>
+            <note type="biographical" anchored="true">Negli anni in cui viene datata la poesia A. Bertolucci ha già pubblicato la prima raccolte di poesie,
+               <title>"Sirio"</title> (Minardi, Parma, 1929), e probabilmente ha già composto parte delle poesie
+               che confluiranno poi nella raccolta <title>"Fuochi in Novembre"</title> (Minardi, Parma, 1934).
+               Infatti il nucleo fondante della raccolta del 1934, verrà scritto dal poeta tra il 1932-1934
+               durante un periodo di malattia (pleurite). In questi anni Bertolucci si iscrive alla Facoltà di Giurisprudenza a Parma.
+               Nel 1935 si sposterà a Bologna alla Facoltà di Lettere.</note>
+            <note type="context" anchored="true">La raccolta edita nel 1934, <title>"Fuochi in Novembre"</title> (Minardi, Parma, 1934),
+               in parte non presenta più il crepuscolarismo epigonale di <title>"Sirio"</title> (Minardi, Parma, 1929);
+               il testo qui edito vive ancora di questa atmosfera.</note>
+         </notesStmt>
+         <sourceDesc>
+            <msDesc xml:lang="it" xml:id="ms-AuIn5">
+               <msIdentifier>
+                  <country><name type="place">Italia</name></country>
+                  <region><name type="place">Emilia Romagna</name></region>
+                  <settlement><name type="place">Parma</name></settlement>
+                  <institution>Archivio di Stato</institution>
+                  <repository>Fondo Attilio Bertolucci</repository>
+                  <collection>Carte Attilio Bertolucci</collection>
+                  <idno>Busta II, fascicolo 4,5</idno>
+                  <msName>Poesie inedite degli anni tra le due guerre e del primo dopoguerra</msName>
+                  <altIdentifier>
+                     <idno>AuIn5</idno>
+                     <note>Sezione: Autografi inediti</note>
+                  </altIdentifier>
+               </msIdentifier>
+               <msContents>
+                  <summary>Foglio di carta libero di cm 20,5x30, contiene il testo de "A una nuvola".
+                     Il manoscritto, datato 5 aprile 1932, è vergato con inchiostro nero tranne due interventi a matita.
+                     L’autografo è numerato con l’arabico 5. La poesia consta di vv. 28.</summary>
+                  <msItem n="I">
+                     <locus>c. 1r</locus>
+                     <author cert="high" key="Att_Bert">Attilio Bertolucci</author>
+                     <title>A una nuvola</title>
+                     <incipit>Nuvola d’oro</incipit>
+                     <explicit>Quanto tu, bella nube, di colore.</explicit>
+                     <textLang mainLang="it">Italian</textLang>
+                  </msItem>
+               </msContents>
+               <physDesc>
+                  <objectDesc form="autografo">
+                     <supportDesc material="paper">
+                        <support>
+                           <p><material>foglio di carta bianca
+                              <date>1932</date>
+                           </material></p>
+                        </support>
+                        <extent>
+                           <dimensions scope="all" type="foglio" unit="cm">
+                              <height>20,5</height>
+                              <width>30</width>
+                           </dimensions>
+                        </extent>
+                     </supportDesc>
+                     <layoutDesc>
+                        <layout columns="1" ruledLines="28">
+                           <p>Testo scritto su una colonna di 28 versi</p>
+                        </layout>
+                     </layoutDesc>
+                  </objectDesc>
+                  <handDesc>
+                     <handNote scribe="Attilio_Bertolucci" script="handwritten" scope="major">
+                        <p>Il testo si presenta con una scrittura calligrafica moderna.
+                           L’autografo è vergato con inchiostro nero tranne due interventi a matita (al v. 6 e al v. 15).</p>
+                     </handNote>
+                  </handDesc>
+               </physDesc>
+               <history>
+                  <origin>
+                     <p>Il testo è datato al <origDate cert="high">5 aprile 1932</origDate>.</p>
+                  </origin>
+               </history>
+               <additional>
+                  <surrogates>
+                     <p>L'autografo, riprodotto in formato jpeg, è consultabile presso l'Archivio di Stato di Parma.</p>
+                  </surrogates>
+                  <listBibl>
+                     <bibl/>
+                  </listBibl>
+               </additional>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <p>La trascrizione è in linea con le indicazione della TEI (P5) ed è conforme alla sintassi XML.</p>
+         <p>Il modello di marcatura dell’edizione digitale, è basato sulla TEI P5 adattato alle esigenze delle presente edizione. </p>
+         <editorialDecl>
+            <p>Questo documento utilizza il sistema di codifica della TEI P5; la codifica dell'apparato critico avviene secondo
+               la metodologia "parallel segmentation" presentata da Versioning Machine®.</p>
+            <p>La DTD è costruita sulla base delle indicazioni della TEI P5 riguardante i testi poetici;
+               si utilizza il tagset riguardante il linking, figures, analysis, transcr., textcrit. </p>
+            <p>La numerazione dei versi non è presente nell'autografo; essa viene inserita come integrazione editoriale (ex: l n="1")</p>
+            <normalization>
+               <p>Si è mantenuta la maiuscola all'inizio del capoverso; allo stesso modo si è conservato il sistema interpuntivo.</p>
+            </normalization>
+         </editorialDecl>
+         <variantEncoding method="parallel-segmentation" location="internal"/>
+      </encodingDesc>
+      <profileDesc>
+         <langUsage>
+            <language ident="it">Lingua: Italiano</language>
+         </langUsage>
+      </profileDesc>
+      <revisionDesc>
+         <change>Gli interventi integrativi e correttivi sono a cura di <name>Luciano Longo</name>,
+            <date>2015</date>.</change>
+         <change>Il file è stato creato nel <date>Dicembre del 2015</date> da <name> Luciano Longo.</name>
+            con il software "XML-Copy Editor®".</change>
+         <change> La prima revisione del testo, a cura di <name>Luciano Longo,</name> è avvenuta nel
+            <date>Gennaio del 2016,</date> la successiva nel
+            <date>Febbraio del 2016</date> poi nel
+            <date>Marzo del 2016.</date>
+         </change>
+      </revisionDesc>
+   </teiHeader>
+
+   <text>
+      <front>
+         <div rend="witness">
+            <listWit>
+               <witness xml:id="txt-c">Tc, Edizione critica.</witness>
+               <witness xml:id="txt-1">tb0, versione 1 (prima stesura del testo);</witness>
+               <witness xml:id="txt-2">tb1, versione 2 (seconda stesura del testo);</witness>
+               <witness xml:id="txt-3">T1, versione 3 (terza stesura del testo);</witness>
+               <witness xml:id="txt-4">T2, versione 4 (quarta stesura del testo);</witness>
+               <witness xml:id="txt-5">T5, versione 5 (quinta stesura del testo);</witness>
+            </listWit>
+         </div>
+      </front>
+      <body>
+         <pb n="c. 1r"/>
+         <div>
+            <head>
+               <fw type="sig" place="margin-topright">5
+                  <note type="physical">L'autografo è numerato in alto a destra a matita con l’arabico 5,
+                     con una mano diversa rispetto a quella dell'autografo, probabilmente dagli indicizzatori dell'Archivio.</note>
+               </fw>
+               <lb/>
+            </head>
+         </div>
+
+         <div>
+            <head rend="center">
+               <app>
+                  <rdg wit="#txt-1 #txt-2 #txt-3 #txt-4 #txt-5">
+                     <hi rend="underline">▒▒▒</hi>
+                  </rdg>
+                  <rdg wit="#txt-c">▒▒▒</rdg>
+               </app>
+               <note type="metrical">La poesia si presenta suddivisa in 3 strofe, la prima e la terza formata da due quartine,
+                  la seconda è un'unica stanza di venti versi.</note>
+               <lb/>
+            </head>
+
+            <lg n="1" type="stanza">
+               <lg type="quatrain">
+                  <l n="1">▒▒▒<lb/></l>
+                  <l n="2">▒▒▒<lb/></l>
+                  <l n="3">▒▒▒
+                     <app>
+                        <rdg wit="#txt-1 #txt-2">▒▒▒</rdg>
+                        <rdg wit="#txt-3"><del>▒▒▒</del><add place="supralinear">▒▒▒</add></rdg>
+                        <rdg wit="#txt-4 #txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     ▒▒▒<lb/></l>
+                  <l n="4">▒▒▒
+                     <app>
+                        <rdg wit="#txt-1 #txt-2">▒▒▒</rdg>
+                        <rdg wit="#txt-3"><del>▒▒▒</del><add place="supralinear">▒▒▒</add></rdg>
+                        <rdg wit="#txt-4 #txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     ▒▒▒<lb/></l>
+               </lg>
+            </lg>
+
+            <lg n="2" type="stanza">
+               <lg type="stanza">
+                  <l n="5">▒▒▒<lb/></l>
+                  <l n="6">
+                     <app>
+                        <rdg wit="#txt-1">▒▒▒</rdg>
+                        <rdg wit="#txt-2"><del>▒▒▒</del><add> ▒▒▒</add></rdg>
+                        <rdg wit="#txt-3"><del>▒▒▒</del><add> ▒▒▒</add></rdg>
+                        <rdg wit="#txt-4"><del>▒▒▒</del><add> ▒▒▒</add></rdg>
+                        <rdg wit="#txt-5"><del>▒▒▒</del><add> ▒▒▒</add></rdg>
+                        <rdg wit="#txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="7">
+                     <app>
+                        <rdg wit="#txt-1">▒▒▒</rdg>
+                        <rdg wit="#txt-2"><del>▒▒▒ </del><add>▒▒▒</add></rdg>
+                        <rdg wit="#txt-3"><del>▒▒▒</del><add>▒▒▒</add></rdg>
+                        <rdg wit="#txt-4 #txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="8">▒▒▒<lb/></l>
+                  <l n="9">▒▒▒<lb/></l>
+                  <l n="10">▒▒▒<lb/></l>
+                  <l n="11">▒▒▒<lb/></l>
+                  <l n="12">▒▒▒<lb/></l>
+                  <l n="13">▒▒▒<lb/></l>
+                  <l n="14">▒▒▒<lb/></l>
+                  <l n="15">▒▒▒
+                     <app>
+                        <rdg wit="#txt-1 #txt-2 #txt-3">▒▒▒</rdg>
+                        <rdg wit="#txt-4"><del>▒▒▒</del><add place="supralinear"> ▒▒▒</add></rdg>
+                        <rdg wit="#txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     ▒▒▒<lb/></l>
+                  <l n="16">
+                     <app>
+                        <rdg wit="#txt-1 #txt-2 #txt-3">▒▒▒ <unclear>▒▒▒</unclear> <unclear>▒▒▒</unclear> ▒▒▒</rdg>
+                        <rdg wit="#txt-4"><del>▒▒▒ <unclear>▒▒▒</unclear> <unclear>▒▒▒</unclear> ▒▒▒</del>
+                           <add>▒▒▒</add></rdg>
+                        <rdg wit="#txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="17">
+                     <app>
+                        <rdg wit="#txt-1 #txt-2">▒▒▒</rdg>
+                        <rdg wit="#txt-3">▒▒▒ <del>▒▒▒</del><add place="supralinear">▒▒▒</add>▒▒▒</rdg>
+                        <rdg wit="#txt-4 #txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="18">
+                     <app>
+                        <rdg wit="#txt-1 #txt-2">▒▒▒</rdg>
+                        <rdg wit="#txt-3">▒▒▒<del>▒▒▒</del><add>▒▒▒</add> ▒▒▒</rdg>
+                        <rdg wit="#txt-4"><del>▒▒▒</del><add>▒▒▒</add>
+                           <add><del> ▒▒▒</del> ▒▒▒</add></rdg>
+                        <rdg wit="#txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="19">
+                     <app>
+                        <rdg wit="#txt-1 #txt-2 #txt-3">▒▒▒</rdg>
+                        <rdg wit="#txt-4"><del>▒▒▒</del>
+                           <add> ▒▒▒</add></rdg>
+                        <rdg wit="#txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="20">
+                     <app>
+                        <rdg wit="#txt-1 #txt-2 #txt-3">▒▒▒</rdg>
+                        <rdg wit="#txt-4"><del>▒▒▒</del>
+                           <add> ▒▒▒ <del>▒▒▒</del>▒▒▒</add></rdg>
+                        <rdg wit="#txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="21">
+                     <app>
+                        <rdg wit="#txt-1">▒▒▒</rdg>
+                        <rdg wit="#txt-2">▒▒▒ <del>▒▒▒</del> ▒▒▒ <del>▒▒▒</del></rdg>
+                        <rdg wit="#txt-3"> ▒▒▒ <add place="supralinear">▒▒▒</add> ▒▒▒ <add>▒▒▒</add></rdg>
+                        <rdg wit="#txt-4"> ▒▒▒ <del>▒▒▒</del> <add place="supralinear">▒▒▒</add> ▒▒▒</rdg>
+                        <rdg wit="#txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="22">
+                     <app>
+                        <rdg wit="#txt-1">▒▒▒</rdg>
+                        <rdg wit="#txt-2">▒▒▒ <del>▒▒▒</del> ▒▒▒</rdg>
+                        <rdg wit="#txt-3"> ▒▒▒ <add place="supralinear">▒▒▒</add> <add place="supralinear">▒▒▒</add> ▒▒▒ </rdg>
+                        <rdg wit="#txt-4"> ▒▒▒ <del>▒▒▒</del> <del>▒▒▒</del> ▒▒▒</rdg>
+                        <rdg wit="#txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="23">
+                     <note type="critical">Prima del v. 23 Bertolucci cassa un intero verso: "Il biondo crine […]".</note>
+                     <app>
+                        <rdg wit="#txt-1">▒▒▒</rdg>
+                        <rdg wit="#txt-2">▒▒▒ <add>▒▒▒</add></rdg>
+                        <rdg wit="#txt-3">▒▒▒ <del>▒▒▒</del> <add>▒▒▒</add></rdg>
+                        <rdg wit="#txt-4">▒▒▒ <del>▒▒▒</del> <add> ▒▒▒</add></rdg>
+                        <rdg wit="#txt-5">▒▒▒ <del>▒▒▒</del></rdg>
+                        <rdg wit="#txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="24">
+                     <app>
+                        <rdg wit="#txt-1 #txt-2">▒▒▒</rdg>
+                        <rdg wit="#txt-3"><del>▒▒▒</del> <add>▒▒▒</add></rdg>
+                        <rdg wit="#txt-4"><del>▒▒▒</del> ▒▒▒</rdg>
+                        <rdg wit="#txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+               </lg>
+            </lg>
+
+            <lg n="3" type="stanza">
+               <lg type="quatrain">
+                  <l n="25">▒▒▒<lb/></l>
+                  <l n="26">
+                     <app>
+                        <rdg wit="#txt-1 #txt-2">▒▒▒</rdg>
+                        <rdg wit="#txt-3"><del>▒▒▒</del>
+                           <add place="supralinear">▒▒▒</add></rdg>
+                        <rdg wit="#txt-4 #txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     ▒▒▒<lb/></l>
+                  <l n="27">
+                     <app>
+                        <rdg wit="#txt-1">▒▒▒ </rdg>
+                        <rdg wit="#txt-2 #txt-3"><del>▒▒▒</del><add> ▒▒▒</add> ▒▒▒ </rdg>
+                        <rdg wit="#txt-4"> ▒▒▒ <del>▒▒▒</del>
+                           <add place="supralinear">▒▒▒</add> ▒▒▒</rdg>
+                        <rdg wit="#txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+                  <l n="28">
+                     <app>
+                        <rdg wit="#txt-1 #txt-2 #txt-3">▒▒▒ </rdg>
+                        <rdg wit="#txt-4"> ▒▒▒<del>▒▒▒</del><add place="supralinear">▒▒▒</add>▒▒▒
+                           <del>▒▒▒</del>▒▒▒</rdg>
+                        <rdg wit="#txt-5 #txt-c">▒▒▒</rdg>
+                     </app>
+                     <lb/></l>
+               </lg>
+            </lg>
+
+            <ab>
+               <time type="month">5 Aprile </time>
+               <date>1932</date>
+               <lb/>
+            </ab>
+         </div>
+      </body>
+   </text>
+</TEI>

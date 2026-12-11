@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../schema/bertolucci.rng"
+            type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="../schema/bertolucci.isosch.sch"
+            type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<!-- SPECIMEN PUBBLICO — testo-edizione (versi e apparato) OSCURATO (▒).
+     Identificazione (titolo/incipit/explicit) e commento del curatore conservati
+     (diritto di citazione). Generato da build/redact.py dal master privato. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="AuIn2" xml:lang="it">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Amore</title>
+            <respStmt>
+               <resp>Trascrizione, codifica, annotazioni ed edizione critica a cura di </resp>
+               <name>Luciano Longo.</name>
+            </respStmt>
+         </titleStmt>
+         <publicationStmt>
+            <publisher>Luciano Longo</publisher>
+            <date>2015-2017</date>
+            <availability status="restricted">
+               <p>Questa poesia è riproducibile solo a scopo dimostrativo.</p>
+               <p>Le immagini possono essere consultate in modalità off-line. </p>
+            </availability>
+         </publicationStmt>
+         <notesStmt>
+            <note type="critical" anchored="true">
+               <p>Il manoscritto (AuIn2) è conservato presso l’Archivio di Stato di Parma, "Archivio della Letteratura-Archivio Bertolucci"
+                  nella sezione «Poesie inedite degli anni tra le due guerre e del primo dopoguerra», Busta II, fascicolo 4.</p>
+               <p>Il processo compositivo rintracciabile nell'autografo, consiste in due correzioni immediate e “instaurative”,
+                  come si può rilevare dall’inchiostrazione e dalla collocazione nella linea di scrittura.
+                  La prima correzione è individuabile al v. 9 "Ora la luna sali", in cui "sali" viene cassato;
+                  lo stesso verbo all’imperfetto viene riscritto dall’autore nell verso successivo (v. 10 "Saliva").
+                  La seconda correzione è al v. 17, "della cane", in cui Bertolucci, in un primo momento, scrive "della cagna*",
+                  correggendo "cagna*" in "cane", e successivamente sovrascrive la parola su una precedente che risulta illeggibile,
+                  non modificando l’accordo della preposizione articolata "della".
+               </p>
+            </note>
+            <note type="biographical" anchored="true">Negli anni in cui viene datata la poesia A. Bertolucci ha già pubblicato la prima raccolta di poesie,
+               "Sirio" (Minardi, Parma, 1929), e probabilmente ha già composto parte delle poesie
+               che confluiranno poi nella raccolta "Fuochi in Novembre" (Minardi, Parma, 1934).
+               Infatti il nucleo fondante della raccolta del 1934, verrà scritto dal poeta tra il 1932-1934
+               durante un periodo di malattia (pleurite). In questi anni Bertolucci si iscrive alla Facoltà di Giurisprudenza a Parma.
+               Nel 1935 si sposterà a Bologna alla Facoltà di Lettere.</note>
+         </notesStmt>
+         <sourceDesc>
+            <msDesc xml:lang="it" xml:id="ms-AuIn2">
+               <msIdentifier>
+                  <country><name type="place">Italia</name></country>
+                  <region><name type="place">Emilia Romagna</name></region>
+                  <settlement><name type="place">Parma</name></settlement>
+                  <institution>Archivio di Stato</institution>
+                  <repository>Fondo Attilio Bertolucci</repository>
+                  <collection>Carte Attilio Bertolucci</collection>
+                  <idno>Busta II, fascicolo 4,2</idno>
+                  <msName>Poesie inedite degli anni tra le due guerre e del primo dopoguerra</msName>
+                  <altIdentifier>
+                     <idno>AuIn2</idno>
+                     <note>Sezione: Autografi inediti</note>
+                  </altIdentifier>
+               </msIdentifier>
+               <msContents>
+                  <summary>Tre fogli di carta di quaderno incollati in uno di cm 15x20, riportano il testo di "Amore" (c. 1r) e di "Questo triste crepuscolo" (c. 1v).
+                     Il manoscritto è datato nella c. 1r, ed esibisce l’indicazione "28 gennaio 1931";
+                     esso è vergato con inchiostro nero, ed è numerato in alto a destra a matita con l’arabico 2 (c. 1r).
+                     La c. 1v non reca alcuna numerazione; essa presenta sul lato destro un abbozzo redatto a matita raffigurante un volto umano con cravatta;
+                     inoltre il manoscritto esibisce delle linee traversali a matita a cassatura del testo.
+                     L’autografo nella c. 1r è danneggiato nel lembo laterale e presenta delle macchie di umidità.</summary>
+                  <msItem n="I">
+                     <locus>c. 1r</locus>
+                     <author cert="high" key="Att_Bert">Attilio Bertolucci</author>
+                     <title>Amore
+                        <del type="overstrike"><hi rend="overstrike-wavy">Amori</hi></del>
+                     </title>
+                     <incipit>Dopo tanto frastuono</incipit>
+                     <explicit>E lo stridulo lamento della civetta.</explicit>
+                     <textLang mainLang="it">Italian</textLang>
+                     <note>Il componimento presenta un secondo titolo cassato.</note>
+                  </msItem>
+                  <msItem n="II">
+                     <locus>c. 1v</locus>
+                     <author cert="high" key="Att_Bert">Attilio Bertolucci</author>
+                     <title>senza titolo</title>
+                     <incipit>
+                        <del type="overstrike">Avvoltoio, grigio avvoltoio</del>Questo triste crepuscolo</incipit>
+                     <explicit>Porta il profumo dei fiori selvatici.</explicit>
+                     <textLang mainLang="it">Italian</textLang>
+                     <note>Il componimento si presenta senza titolo.</note>
+                  </msItem>
+               </msContents>
+               <physDesc>
+                  <objectDesc form="autografo">
+                     <supportDesc material="paper">
+                        <support>
+                           <p><material>foglio di carta bianca
+                              <date>1931</date>
+                           </material></p>
+                        </support>
+                        <extent>
+                           <dimensions scope="all" type="foglio" unit="cm">
+                              <height>15</height>
+                              <width>20</width>
+                           </dimensions>
+                        </extent>
+                        <condition>
+                           <p>L'autografo, nella c. 1r, è danneggiato nel lembo laterale e presenta delle macchie di umidità.</p>
+                        </condition>
+                     </supportDesc>
+                     <layoutDesc>
+                        <layout columns="1" ruledLines="18">
+                           <p>Testo scritto su una colonna di 18 versi (c. 1r, "Amore") e di 22 versi (c. 1v, "Questo triste crepuscolo")</p>
+                        </layout>
+                     </layoutDesc>
+                  </objectDesc>
+                  <handDesc>
+                     <handNote scribe="Attilio_Bertolucci" script="handwritten" scope="major">
+                        <p>Il testo si presenta con una scrittura calligrafica moderna con un ductus poco disteso.
+                           L’autografo è vergato con inchiostro.</p>
+                     </handNote>
+                  </handDesc>
+               </physDesc>
+               <history>
+                  <origin>
+                     <p>Il testo (c. 1r) è datato al <origDate cert="high">28 gennaio 1931</origDate>.</p>
+                  </origin>
+               </history>
+               <additional>
+                  <surrogates>
+                     <p>L'autografo, riprodotto in formato jpeg, è consultabile presso l'Archivio di Stato di Parma.</p>
+                  </surrogates>
+                  <listBibl>
+                     <bibl/>
+                  </listBibl>
+               </additional>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <p>La trascrizione è in linea con le indicazione della TEI (P5) ed è conforme alla sintassi XML.</p>
+         <p>Il modello di marcatura dell’edizione digitale, è basato sulla TEI P5 adattato alle esigenze delle presente edizione. </p>
+         <editorialDecl>
+            <p>Questo documento utilizza il sistema di codifica della TEI P5; la codifica dell'apparato critico avviene secondo
+               la metodologia "parallel segmentation" presentata da Versioning Machine®.</p>
+            <p>La DTD è costruita sulla base delle indicazioni della TEI P5 riguardante i testi poetici;
+               si utilizza il tagset riguardante il linking, figures, analysis, transcr., textcrit. </p>
+            <p>La numerazione dei versi non è presente nell'autografo; essa viene inserita come integrazione editoriale (ex: l n="1")</p>
+            <normalization>
+               <p>Si è mantenuta la maiuscola all'inizio del capoverso; allo stesso modo si è conservato il sistema interpuntivo.</p>
+            </normalization>
+         </editorialDecl>
+         <variantEncoding method="parallel-segmentation" location="internal"/>
+      </encodingDesc>
+      <profileDesc>
+         <handNotes>
+            <handNote xml:id="pen1" medium="inchiostro-nero" scribe="Bertolucci"/>
+            <handNote xml:id="pen2" medium="inchiostro-nero" scribe="Bertolucci"/>
+         </handNotes>
+         <langUsage>
+            <language ident="it">Lingua: Italiano</language>
+         </langUsage>
+      </profileDesc>
+      <revisionDesc>
+         <change>Gli interventi integrativi e correttivi sono a cura di <name>Luciano Longo</name>,
+            <date>2015</date>.</change>
+         <change>Il file è stato creato nel <date>Marzo del 2015</date> da <name> Luciano Longo.</name>
+            con il software "XML-Copy Editor®" e successivamente trattato con "Oxygen-XML Editor®"</change>
+         <change> La prima revisione del testo, a cura di <name>Luciano Longo,</name> è avvenuta nell'
+            <list>
+               <item>Aprile del 2015, la successiva nel</item>
+               <item>Maggio del 2015 poi nel</item>
+               <item>Giugno del 2015 poi nel</item>
+               <item> Luglio del 2015 poi nel</item>
+               <item>Agosto del 2015 poi nel</item>
+               <item>Settembre del 2015 poi nel</item>
+               <item>Giugno del 2016 poi nel</item>
+               <item>Luglio del 2016 poi nell'</item>
+               <item>Ottobre del 2016 poi nel</item>
+               <item>Novembre del 2016 e infine nel</item>
+               <item>Dicembre del 2016.</item>
+            </list>
+         </change>
+      </revisionDesc>
+   </teiHeader>
+
+   <text>
+      <front>
+         <div rend="witness">
+            <listWit>
+               <witness xml:id="txt-c">Tc, Edizione critica</witness>
+               <witness xml:id="txt-1">tb0, prima stesura del testo</witness>
+               <witness xml:id="txt-2">tb1, intervento immediato su tb0</witness>
+               <witness xml:id="txt-3">T1, interventi instaurativi su tb1</witness>
+               <witness xml:id="txt-4">T2, interventi correttivi su T1</witness>
+            </listWit>
+         </div>
+      </front>
+      <body>
+         <div>
+            <head>
+               <fw type="sig" place="margin-topright">2
+                  <note type="physical">L'autografo è numerato in alto a destra a matita con l’arabico 2 dal curatore dell'Archivio Bertolucci.</note>
+               </fw>
+               <lb/>
+            </head>
+         </div>
+
+         <div>
+            <head rend="center">
+               <app>
+                  <rdg wit="#txt-c">▒▒▒</rdg>
+                  <rdg wit="#txt-1 #txt-2 #txt-3">▒▒▒</rdg>
+                  <rdg wit="#txt-4">
+                     ▒▒▒ <add place="supralinear" type="integration" hand="#pen2">
+                        <del rend="overstrike-wavy" hand="#pen1">▒▒▒</del></add>
+                  </rdg>
+                  <note type="critical" anchored="true">
+                     Il titolo "Amore" viene riscritto in "Amori" e successivamente cassato.
+                  </note>
+               </app>
+               <lb/>
+            </head>
+
+            <lg type="stanza">
+               <l n="1">▒▒▒<lb/></l>
+               <l n="2">▒▒▒
+                  <app>
+                     <rdg wit="#txt-c">▒▒▒</rdg>
+                     <rdg wit="#txt-1">
+                        <del instant="true" rend="overstrike" hand="#pen1">▒▒▒</del>
+                        <add place="inline" type="substitution" hand="#pen1">▒▒▒</add>
+                     </rdg>
+                     <rdg wit="#txt-2 #txt-3 #txt-4">▒▒▒</rdg>
+                  </app>
+                  ▒▒▒
+                  <note type="critical">In "Muto" è individuabile una variante immediata.</note>
+                  ▒▒▒<lb/></l>
+               <l n="3">▒▒▒<lb/></l>
+               <l n="4">▒▒▒<lb/></l>
+               <l n="5">▒▒▒<lb/></l>
+               <l n="6">▒▒▒<lb/></l>
+               <l n="7">▒▒▒<lb/></l>
+               <l n="8">▒▒▒<lb/></l>
+               <l n="9">▒▒▒
+                  <app>
+                     <rdg wit="#txt-1">▒▒▒</rdg>
+                     <rdg wit="#txt-2">
+                        <del instant="true" rend="overstrike" hand="#pen1">▒▒▒</del>
+                     </rdg>
+                     <rdg wit="#txt-3 #txt-4 #txt-c"/>
+                     <note type="critical">Il v. 9 nella stesura tb0 presenta "sali", che viene cassato immediatamente e riscritto nella forma
+                        dell'imperfetto al verso successivo (v. 10 "Saliva").</note>
+                  </app>
+                  <lb/>
+               </l>
+               <l n="10">
+                  <app>
+                     <rdg wit="#txt-c">▒▒▒</rdg>
+                     <rdg wit="#txt-1"/>
+                     <rdg wit="#txt-2">
+                        <add instant="true" place="inline" type="substitution" hand="#pen1">▒▒▒</add>
+                     </rdg>
+                     <rdg wit="#txt-3 #txt-4">▒▒▒</rdg>
+                     <note type="critical">Al v. 9 nella stesura tb0 la poesia presentava "sali", che viene cassato immediatamente e riscritto nella forma
+                        dell'imperfetto al verso v. 10.</note>
+                  </app>
+                  ▒▒▒<lb/>
+               </l>
+               <l n="11">▒▒▒<lb/></l>
+               <l n="12">▒▒▒<lb/></l>
+               <l n="13">▒▒▒<lb/></l>
+               <l n="14">▒▒▒<lb/></l>
+               <l n="15">▒▒▒<lb/></l>
+               <l n="16">▒▒▒<lb/></l>
+               <l n="17">▒▒▒
+                  <app>
+                     <rdg wit="#txt-c">
+                        <choice>
+                           <sic>▒▒▒</sic>
+                           <corr><supplied reason="editorial" resp="#LL">▒▒▒</supplied></corr>
+                        </choice>
+                     </rdg>
+                     <rdg wit="#txt-1 #txt-2 #txt-3 #txt-4">▒▒▒</rdg>
+                     <note type="critical" anchored="true">
+                        <p>Al v. 17, il poeta scrive "della cane", espressione sovrascritta a una precedente lezione non leggibile, probabilmente della cagna*.
+                           Bertolucci nella correzione di tipo "istaurativo", che testimonia una genesi "in diretta" del testo non modifica l’accordo
+                           della preposizione articolata "della".
+                           Si è scelto in sede di edizione di correggere l'accordo grammaticale inserendo "del" in luogo di "della"</p>
+                     </note>
+                  </app>
+                  <app>
+                     <rdg wit="#txt-c">▒▒▒</rdg>
+                     <rdg wit="#txt-1">
+                        <unclear>▒▒▒</unclear>
+                     </rdg>
+                     <rdg wit="#txt-2 #txt-3">
+                        <add place="inline" type="integration" hand="#pen1" cert="unknown">
+                           <unclear cert="unknown">▒▒▒</unclear></add>
+                     </rdg>
+                     <rdg wit="#txt-4">
+                        <del rend="overstrike" hand="#pen2">▒▒▒</del>
+                        <add place="inline" type="integration" hand="#pen2">▒▒▒</add>
+                     </rdg>
+                     <note type="critical">Al v. 17 Bertolucci in un primo momento scrive "della cagna*",
+                        correggendo "cagna*" in "cane", e successivamente sovrascrive
+                        la parola su una precedente che risulta illeggibile,
+                        non modificando l’accordo della preposizione articolata "della".</note>
+                  </app>
+                  <lb/>
+               </l>
+               <l n="18">▒▒▒<lb/></l>
+            </lg>
+            <ab>
+               <date>28 gennaio '31</date>
+            </ab>
+         </div>
+      </body>
+   </text>
+</TEI>

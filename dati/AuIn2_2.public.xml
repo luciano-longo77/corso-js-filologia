@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../schema/bertolucci.rng"
+            type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="../schema/bertolucci.isosch.sch"
+            type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<!-- SPECIMEN PUBBLICO — testo-edizione (versi e apparato) OSCURATO (▒).
+     Identificazione (titolo/incipit/explicit) e commento del curatore conservati
+     (diritto di citazione). Generato da build/redact.py dal master privato. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="AuIn2_2" xml:lang="it">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Questo triste crepuscolo</title>
+            <respStmt>
+               <resp>Trascrizione, codifica, annotazioni ed edizione critica a cura di </resp>
+               <name>Luciano Longo.</name>
+            </respStmt>
+         </titleStmt>
+         <publicationStmt>
+            <publisher>Luciano Longo</publisher>
+            <date>2015-2017</date>
+            <availability status="restricted">
+               <p>Questa poesia è riproducibile solo a scopo dimostrativo.</p>
+               <p>Le immagini possono essere consultate in modalità off-line. </p>
+            </availability>
+         </publicationStmt>
+         <notesStmt>
+            <note type="critical" anchored="true">
+               <p>Il manoscritto (AuIn2) è conservato presso l’Archivio di Stato di Parma, "Archivio della Letteratura-Archivio Bertolucci"
+                  nella sezione «Poesie inedite degli anni tra le due guerre e del primo dopoguerra», Busta II, fascicolo 4.</p>
+            </note>
+            <note type="biographical" anchored="true">Negli anni in cui viene datata la poesia A. Bertolucci ha già pubblicato la prima raccolta di poesie,
+               "Sirio" (Minardi, Parma, 1929), e probabilmente ha già composto parte delle poesie
+               che confluiranno poi nella raccolta "Fuochi in Novembre" (Minardi, Parma, 1934).
+               Infatti il nucleo fondante della raccolta del 1934, verrà scritto dal poeta tra il 1932-1934
+               durante un periodo di malattia (pleurite). In questi anni Bertolucci si iscrive alla Facoltà di Giurisprudenza a Parma.
+               Nel 1935 si sposterà a Bologna alla Facoltà di Lettere.</note>
+         </notesStmt>
+         <sourceDesc>
+            <msDesc xml:lang="it" xml:id="ms-AuIn2">
+               <msIdentifier>
+                  <country><name type="place">Italia</name></country>
+                  <region><name type="place">Emilia Romagna</name></region>
+                  <settlement><name type="place">Parma</name></settlement>
+                  <institution>Archivio di Stato</institution>
+                  <repository>Fondo Attilio Bertolucci</repository>
+                  <collection>Carte Attilio Bertolucci</collection>
+                  <idno>Busta II, fascicolo 4,2</idno>
+                  <msName>Poesie inedite degli anni tra le due guerre e del primo dopoguerra</msName>
+                  <altIdentifier>
+                     <idno>AuIn2</idno>
+                     <note>Sezione: Autografi inediti</note>
+                  </altIdentifier>
+               </msIdentifier>
+               <msContents>
+                  <summary>Tre fogli di carta di quaderno incollati in uno di cm 15x20, riportano il testo di "Amore" (c. 1r) e di "Questo triste crepuscolo" (c. 1v).
+                     Il manoscritto è datato nella c. 1r, ed esibisce l’indicazione "28 gennaio 1931";
+                     esso è vergato con inchiostro nero, ed è numerato in alto a destra a matita con l’arabico 2 (c. 1r).
+                     La c. 1v non reca alcuna numerazione; essa presenta sul lato destro un abbozzo redatto a matita raffigurante un volto umano con cravatta;
+                     inoltre il manoscritto esibisce delle linee traversali a matita a cassatura del testo.
+                     L’autografo nella c. 1r è danneggiato nel lembo laterale e presenta delle macchie di umidità.</summary>
+                  <msItem n="I">
+                     <locus>c. 1r</locus>
+                     <author cert="high" key="Att_Bert">Attilio Bertolucci</author>
+                     <title>Amore
+                        <del type="overstrike"><hi rend="overstrike-wavy">Amori</hi></del>
+                     </title>
+                     <incipit>Dopo tanto frastuono</incipit>
+                     <explicit>E lo stridulo lamento della civetta.</explicit>
+                     <textLang mainLang="it">Italian</textLang>
+                     <note>Il componimento presenta un secondo titolo cassato.</note>
+                  </msItem>
+                  <msItem n="II">
+                     <locus>c. 1v</locus>
+                     <author cert="high" key="Att_Bert">Attilio Bertolucci</author>
+                     <title>senza titolo</title>
+                     <incipit>
+                        <del type="overstrike">Avvoltoio, grigio avvoltoio</del>Questo triste crepuscolo</incipit>
+                     <explicit>Porta il profumo dei fiori selvatici.</explicit>
+                     <textLang mainLang="it">Italian</textLang>
+                     <note>Il componimento si presenta senza titolo.</note>
+                  </msItem>
+               </msContents>
+               <physDesc>
+                  <objectDesc form="autografo">
+                     <supportDesc material="paper">
+                        <support>
+                           <p><material>foglio di carta bianca
+                              <date>1931</date>
+                           </material></p>
+                        </support>
+                        <extent>
+                           <dimensions scope="all" type="foglio" unit="cm">
+                              <height>15</height>
+                              <width>20</width>
+                           </dimensions>
+                        </extent>
+                        <condition>
+                           <p>L'autografo, nella c. 1r, è danneggiato nel lembo laterale e presenta delle macchie di umidità.</p>
+                        </condition>
+                     </supportDesc>
+                     <layoutDesc>
+                        <layout columns="1" ruledLines="18">
+                           <p>Testo scritto su una colonna di 18 versi (c. 1r, "Amore") e di 22 versi (c. 1v, "Questo triste crepuscolo")</p>
+                        </layout>
+                     </layoutDesc>
+                  </objectDesc>
+                  <handDesc>
+                     <handNote scribe="Attilio_Bertolucci" script="handwritten" scope="major">
+                        <p>Il testo si presenta con una scrittura calligrafica moderna con un ductus poco disteso.
+                           L’autografo è vergato con inchiostro.</p>
+                     </handNote>
+                  </handDesc>
+               </physDesc>
+               <history>
+                  <origin>
+                     <p>Il testo (c. 1r) è datato al <origDate cert="high">28 gennaio 1931</origDate>.</p>
+                  </origin>
+               </history>
+               <additional>
+                  <surrogates>
+                     <p>L'autografo, riprodotto in formato jpeg, è consultabile presso l'Archivio di Stato di Parma.</p>
+                  </surrogates>
+                  <listBibl>
+                     <bibl/>
+                  </listBibl>
+               </additional>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <p>La trascrizione è in linea con le indicazione della TEI (P5) ed è conforme alla sintassi XML.</p>
+         <p>Il modello di marcatura dell’edizione digitale, è basato sulla TEI P5 adattato alle esigenze delle presente edizione. </p>
+         <editorialDecl>
+            <p>Questo documento utilizza il sistema di codifica della TEI P5; la codifica dell'apparato critico avviene secondo
+               la metodologia "parallel segmentation" presentata da Versioning Machine®.</p>
+            <p>La DTD è costruita sulla base delle indicazioni della TEI P5 riguardante i testi poetici;
+               si utilizza il tagset riguardante il linking, figures, analysis, transcr., textcrit. </p>
+            <p>La numerazione dei versi non è presente nell'autografo; essa viene inserita come integrazione editoriale (ex: l n="1")</p>
+            <normalization>
+               <p>Si è mantenuta la maiuscola all'inizio del capoverso; allo stesso modo si è conservato il sistema interpuntivo.</p>
+            </normalization>
+         </editorialDecl>
+         <variantEncoding method="parallel-segmentation" location="internal"/>
+      </encodingDesc>
+      <profileDesc>
+         <handNotes>
+            <handNote xml:id="pen1" medium="inchiostro-nero" scribe="Bertolucci"/>
+            <handNote xml:id="pen2" medium="inchiostro-nero" scribe="Bertolucci"/>
+         </handNotes>
+         <langUsage>
+            <language ident="it">Lingua: Italiano</language>
+         </langUsage>
+      </profileDesc>
+      <revisionDesc>
+         <change>Gli interventi integrativi e correttivi sono a cura di <name>Luciano Longo</name>,
+            <date>2015</date>.</change>
+         <change>Il file è stato creato nel <date>Marzo del 2015</date> da <name> Luciano Longo.</name>
+            con il software "XML-Copy Editor®" e successivamente trattato con "Oxygen-XML Editor®"</change>
+         <change> La prima revisione del testo, a cura di <name>Luciano Longo,</name> è avvenuta nell'
+            <list>
+               <item>Aprile del 2015, la successiva nel</item>
+               <item>Maggio del 2015 poi nel</item>
+               <item>Giugno del 2015 poi nel</item>
+               <item> Luglio del 2015 poi nel</item>
+               <item>Agosto del 2015 poi nel</item>
+               <item>Settembre del 2015 poi nel</item>
+               <item>Giugno del 2016 poi nel</item>
+               <item>Luglio del 2016 poi nell'</item>
+               <item>Ottobre del 2016 poi nel</item>
+               <item>Novembre del 2016 e infine nel</item>
+               <item>Dicembre del 2016.</item>
+            </list>
+         </change>
+      </revisionDesc>
+   </teiHeader>
+
+   <text>
+      <front>
+         <div rend="witness">
+            <listWit>
+               <witness xml:id="txt-c">Tc, Edizione critica</witness>
+               <witness xml:id="txt-1">tb0, prima stesura del testo</witness>
+               <witness xml:id="txt-2">T1, intervento su tb0</witness>
+            </listWit>
+         </div>
+      </front>
+      <body>
+         <div>
+            <head>
+               <fw type="sig" place="margin-topright">2
+                  <note type="physical">L'autografo è numerato in alto a destra a matita con l’arabico 2 dal curatore dell'Archivio Bertolucci.</note>
+               </fw>
+               <lb/>
+            </head>
+         </div>
+
+         <div>
+            <head>
+               <app>
+                  <rdg wit="#txt-c">▒▒▒</rdg>
+                  <rdg wit="#txt-1 #txt-2"/>
+                  <note type="critical" anchored="true">La poesia è senza titolo</note>
+               </app>
+               <lb/>
+            </head>
+
+            <app>
+               <rdg wit="#txt-1"><l n="1">▒▒▒</l></rdg>
+               <rdg wit="#txt-2"><l n="1"><del rend="overstrike" hand="#pen2">▒▒▒</del>▒▒▒</l></rdg>
+            </app>
+            <note type="critical">Il testo presenta, nella sua redazione "stabile" 22 versi.
+               Dopo che il testo pervenne a una prima redazione (tb0: vv. 24), Bertolucci cassa i due versi iniziali con inchiostro nero:
+               "Avvoltoio, grigio avvoltoio / Scendi su di me" </note>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1"><l n="2">▒▒▒</l></rdg>
+               <rdg wit="#txt-2"><l n="2"><del rend="overstrike" hand="#pen2">▒▒▒</del>▒▒▒</l></rdg>
+            </app>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="3">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="1">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1"><l n="4">▒▒▒</l></rdg>
+               <rdg wit="#txt-2"><l n="4">▒▒▒
+                  <add place="inline" type="integration" hand="#pen2">▒▒▒</add>
+                  <note type="critical">Alla seconda fase redazionale è da assegnare l’inserimento della virgola alla fine del v. 2.
+                     con una inchiostrazione più scura.
+                  </note></l>
+               </rdg>
+               <rdg wit="#txt-c"><l n="2">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1"><l n="5">▒▒▒</l></rdg>
+               <rdg wit="#txt-2"><l n="5">▒▒▒
+                  <retrace cause="unclear">▒▒▒</retrace>
+                  ▒▒▒
+                  <note type="critical">In "cadono" l'ultima -o- viene rivergata con lo stesso inchiostro del resto del ms. (T1)</note></l></rdg>
+               <rdg wit="#txt-c"><l n="3">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="6">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="4">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="7">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="5">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="8">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="6">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1"><l n="9">▒▒▒</l></rdg>
+               <rdg wit="#txt-2"><l n="9">▒▒▒<del rend="overwritten" hand="#pen2">▒▒▒</del><add place="inline" type="substitution" hand="#pen2">▒▒▒</add>
+                  <note type="critical">Bertolucci nella fase di revisione del testo sostituisce la -e di "Scolorite", con -i ("Scoloriti")</note>
+                  ▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="7">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="10">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="8">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="11">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="9">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="12">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="10">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="13">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="11">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="14">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="12">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1"><l n="15">▒▒▒</l></rdg>
+               <rdg wit="#txt-2"><l n="15">▒▒▒ <del rend="overwritten" hand="#pen1">▒▒▒</del><add place="inline" type="substitution" hand="#pen1">▒▒▒</add>▒▒▒
+                  <note type="critical">La correzione di "vanno" in "fanno" è da imputare alla revisione di tb0.</note></l></rdg>
+               <rdg wit="#txt-c"><l n="13">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="16">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="14">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="17">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="15">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="18">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="16">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="19">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="17">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="20">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="18">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="21">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="19">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <app>
+               <rdg wit="#txt-1 #txt-2"><l n="22">▒▒▒</l></rdg>
+               <rdg wit="#txt-c"><l n="20">▒▒▒</l></rdg>
+            </app>
+            <lb/>
+
+            <ab>
+               <date>28 gennaio '31</date>
+            </ab>
+         </div>
+      </body>
+   </text>
+</TEI>

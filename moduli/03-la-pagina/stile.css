@@ -1,0 +1,176 @@
+/* stile.css — il foglio di stile delle due pagine di questa settimana
+   (scheda.html e catalogo.html). Lo legge il giorno 1 della lezione.
+
+   Ogni regola ha la stessa forma:   selettore { proprietà: valore; ... }
+   Il selettore dice A QUALI elementi si applica; fra le graffe, COME devono apparire. */
+
+/* Le variabili: un colore scritto una volta, usato dappertutto con var(--nome). */
+:root {
+  --fondo: #fbfaf7;
+  --carta: #ffffff;
+  --testo: #1f2328;
+  --tenue: #5b6470;
+  --bordo: #e3e0d8;
+  --accento: #7b2d3b;
+}
+
+/* Selettore di tipo: tutti gli elementi <body> (ce n'è uno). */
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--testo);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+header, main {
+  max-width: 760px;
+  margin: 0 auto;          /* «auto» ai lati: il blocco sta al centro */
+  padding: 0 18px;
+}
+
+h1, h2 {
+  color: var(--accento);
+  font-weight: normal;
+}
+
+/* Selettore di classe: tutti gli elementi con class="occhiello". */
+.occhiello, .tenue {
+  color: var(--tenue);
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.avvertenza {
+  font-style: italic;
+}
+
+/* Selettore d'identificatore: l'unico elemento con id="titolo". */
+#titolo {
+  font-size: 40px;
+  margin: 0;
+}
+
+/* Il testo del componimento. */
+.strofa {
+  margin: 0 0 1em;
+}
+
+.verso {
+  margin: 0;
+}
+
+/* Selettore di discendenza: gli elementi .luogo che stanno DENTRO un .verso. */
+.verso .luogo {
+  background: #f6e7c8;
+  border-radius: 3px;
+}
+
+/* Selettore di attributo: i pulsanti che hanno l'attributo data-fase. */
+button[data-fase] {
+  font: inherit;
+  padding: 4px 12px;
+  margin-right: 6px;
+  border: 1px solid var(--bordo);
+  border-radius: 6px;
+  background: var(--carta);
+  cursor: pointer;
+}
+
+/* Due classi insieme, senza spazio: un pulsante che ha ANCHE la classe "attiva". */
+button[data-fase].attiva {
+  background: var(--accento);
+  border-color: var(--accento);
+  color: #ffffff;
+}
+
+/* Una classe che nasconde: il JavaScript la mette e la toglie (giorno 4). */
+.nascosto {
+  display: none;
+}
+
+/* Il catalogo (catalogo.html). */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 16px 0;
+  font-family: system-ui, sans-serif;
+}
+
+.barra input {
+  font: inherit;
+  padding: 6px 10px;
+  min-width: 260px;
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+}
+
+.barra button,
+#mostra-note {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+  background: var(--carta);
+  cursor: pointer;
+}
+
+.catalogo {
+  list-style: none;
+  padding: 0;
+}
+
+.scheda {
+  background: var(--carta);
+  border: 1px solid var(--bordo);
+  border-left: 5px solid var(--accento);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0;
+}
+
+/* La scheda del file didattico ha il bordo di un altro colore. */
+.scheda.didattico {
+  border-left-color: #2f7d4f;
+}
+
+.scheda .titolo {
+  display: block;
+  font-size: 20px;
+}
+
+.scheda .dettagli,
+.scheda .fasi {
+  display: block;
+  color: var(--tenue);
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* La vista compatta: dentro un elenco con la classe "compatto", i dettagli spariscono. */
+.compatto .dettagli {
+  display: none;
+}
+
+.vuoto {
+  color: var(--tenue);
+  font-style: italic;
+}
+
+.avviso {
+  background: #fff3c4;
+  color: #3d3000;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+}
+
+.errore {
+  background: #fde8e6;
+  color: #5c0f08;
+}

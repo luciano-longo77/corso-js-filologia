@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifica degli esercizi · Corso JavaScript</title>
+<style>
+  :root { --fondo:#fbfaf7; --carta:#fff; --testo:#1f2328; --tenue:#5b6470; --bordo:#e3e0d8;
+          --accento:#7b2d3b; --ok:#2f7d4f; --ko:#b42318; --dafare:#8a8f98; --codice:#f5f3ee; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo:#16181c; --carta:#1d2026; --testo:#e6e6e6; --tenue:#a0a7b2; --bordo:#30343c;
+            --accento:#e48a9a; --ok:#6cc58f; --ko:#ff8a80; --dafare:#7d8490; --codice:#23272e; }
+  }
+  body { margin:0; background:var(--fondo); color:var(--testo); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:820px; margin:0 auto; padding:24px 18px 80px; }
+  h1 { font:600 1.5em Georgia, serif; margin:0 0 .3em; }
+  .comandi { display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:var(--carta);
+             border:1px solid var(--bordo); border-radius:10px; padding:12px 14px; margin:16px 0; }
+  select, button { font:inherit; font-size:15px; padding:6px 10px; border-radius:8px;
+                   border:1px solid var(--bordo); background:var(--carta); color:var(--testo); }
+  button.primario { background:var(--accento); border-color:var(--accento); color:#fff; cursor:pointer; }
+  label { display:flex; gap:6px; align-items:center; }
+  #sommario { font-size:1.1em; margin:12px 0; }
+  .giorno { margin:18px 0 6px; font-weight:600; color:var(--tenue); text-transform:uppercase; font-size:.85em; letter-spacing:.05em; }
+  .test { background:var(--carta); border:1px solid var(--bordo); border-left:5px solid var(--dafare);
+          border-radius:8px; padding:8px 12px; margin:6px 0; }
+  .test.ok { border-left-color:var(--ok); } .test.ko { border-left-color:var(--ko); }
+  .test .segno { font-weight:700; margin-right:6px; }
+  .test.ok .segno { color:var(--ok); } .test.ko .segno { color:var(--ko); } .test.da-fare .segno { color:var(--dafare); }
+  .test.da-fare { color:var(--tenue); }
+  pre { background:var(--codice); border-radius:6px; padding:8px 10px; margin:6px 0 2px; white-space:pre-wrap;
+        font:13px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+  .avviso { background:#fff3c4; color:#3d3000; border-radius:8px; padding:10px 14px; margin:12px 0; }
+  .errore { background:#fde8e6; color:#5c0f08; border-radius:8px; padding:10px 14px; margin:12px 0; }
+  .errore pre, .avviso pre { background:rgba(255,255,255,.6); }
+  .tenue { color:var(--tenue); font-size:.9em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Verifica degli esercizi</h1>
+  <p class="tenue">Modifica <code>esercizi.js</code> del modulo, salva, poi premi «Verifica» (o ricarica la pagina).</p>
+  <div id="avviso-file"></div>
+  <div class="comandi">
+    <select id="modulo" aria-label="Modulo"></select>
+    <select id="giorno" aria-label="Giorno">
+      <option value="">tutti i giorni</option>
+      <option value="g1">giorno 1</option><option value="g2">giorno 2</option>
+      <option value="g3">giorno 3</option><option value="g4">giorno 4</option>
+      <option value="g5">giorno 5</option>
+    </select>
+    <label title="Esegue i test sulle soluzioni di riferimento invece che sui tuoi esercizi">
+      <input type="checkbox" id="soluzioni"> usa le soluzioni</label>
+    <button class="primario" id="vai">Verifica</button>
+  </div>
+  <div id="sommario"></div>
+  <div id="risultati"></div>
+</main>
+<script type="module">
+  import { MODULI } from "./moduli/elenco.js";
+  import { esegui } from "./strumenti/prova.js";
+
+  const $ = s => document.querySelector(s);
+  const parametri = new URLSearchParams(location.search);
+  const sceltaModulo = $("#modulo");
+  for (const m of MODULI) sceltaModulo.add(new Option(m.titolo, m.id));
+  sceltaModulo.value = parametri.get("modulo") || localStorage.getItem("corso-js:modulo") || MODULI[0].id;
+  $("#giorno").value = parametri.get("giorno") || "";
+  $("#soluzioni").checked = parametri.get("soluzioni") === "1";
+
+  function scrivi(testo) {               // testo sicuro: niente HTML interpretato
+    const p = document.createElement("pre"); p.textContent = testo; return p;
+  }
+
+  async function verifica() {
+    const modulo = sceltaModulo.value, giorno = $("#giorno").value, soluzioni = $("#soluzioni").checked;
+    localStorage.setItem("corso-js:modulo", modulo);
+    const q = new URLSearchParams({ modulo }); if (giorno) q.set("giorno", giorno); if (soluzioni) q.set("soluzioni", "1");
+    history.replaceState(null, "", "?" + q);
+    const risultati = $("#risultati"), sommario = $("#sommario");
+    risultati.replaceChildren(); sommario.textContent = "Verifico…";
+    const v = "?v=" + Date.now();          // evita copie vecchie dei file
+    const file = soluzioni ? "soluzioni.js" : "esercizi.js";
+    let es, registra;
+    try {
+      es = await import(`./moduli/${modulo}/${file}${v}`);
+    } catch (e) {
+      sommario.textContent = "";
+      const box = document.createElement("div"); box.className = "errore";
+      box.append(`Non riesco a caricare ${file}: di solito è un errore di sintassi (una parentesi o una virgola). `,
+                 "Apri la console del browser (F12, scheda Console) per vedere il numero di riga.", scrivi(String(e)));
+      risultati.append(box); return;
+    }
+    try {
+      registra = (await import(`./moduli/${modulo}/test_esercizi.js${v}`)).default;
+    } catch (e) {
+      sommario.textContent = ""; risultati.append(scrivi("Non riesco a caricare i test: " + e)); return;
+    }
+    const dati = new URL("./dati/", location.href).href;
+    const esiti = await esegui(registra, es, { dati, giorno: giorno || null });
+    const conta = k => esiti.filter(r => r.esito === k).length;
+    sommario.textContent = `${conta("ok")} superati · ${conta("ko")} falliti · ${conta("da-fare")} da fare` +
+      (soluzioni ? " (sulle soluzioni)" : "");
+    let ultimo = null;
+    for (const r of esiti) {
+      if (r.giorno !== ultimo) {
+        const h = document.createElement("div"); h.className = "giorno";
+        h.textContent = "Giorno " + r.giorno.slice(1); risultati.append(h); ultimo = r.giorno;
+      }
+      const d = document.createElement("div"); d.className = "test " + r.esito;
+      const segno = document.createElement("span"); segno.className = "segno";
+      segno.textContent = { ok: "✓", ko: "✗", "da-fare": "○" }[r.esito];
+      d.append(segno, r.nome.replace(/^g\d\s*·\s*/, ""));
+      if (r.esito === "ko") d.append(scrivi(r.messaggio));
+      risultati.append(d);
+    }
+    if (!esiti.length) risultati.append("Nessun test per questa scelta.");
+  }
+
+  if (location.protocol === "file:") {
+    $("#avviso-file").innerHTML = '<div class="avviso">Hai aperto la pagina con un doppio clic: così il browser ' +
+      'non può caricare gli esercizi. Accendi il server dal terminale, nella cartella del corso:' +
+      '<pre>python3 strumenti/server.py</pre>e apri l\'indirizzo che ti indica.</div>';
+  } else {
+    $("#vai").addEventListener("click", verifica);
+    sceltaModulo.addEventListener("change", verifica);
+    $("#giorno").addEventListener("change", verifica);
+    $("#soluzioni").addEventListener("change", verifica);
+    verifica();
+  }
+</script>
+</body>
+</html>

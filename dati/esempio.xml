@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FILE DIDATTICO. Il componimento è INVENTATO per il corso: non è di Attilio Bertolucci.
+     La codifica segue il modello dell'edizione degli «Scartafacci» (TEI P5,
+     parallel-segmentation senza <lem>, fasi in <listWit>, mani in <handNotes>):
+     il codice che funziona su questo file funziona anche sui file veri. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="Esempio1" xml:lang="it">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Novembre</title>
+            <respStmt>
+               <resp>Testo inventato e codifica a scopo didattico</resp>
+               <name xml:id="LL">Luciano Longo</name>
+            </respStmt>
+         </titleStmt>
+         <publicationStmt>
+            <p>File di esercizio del corso JavaScript per la filologia digitale.</p>
+         </publicationStmt>
+         <sourceDesc>
+            <msDesc xml:id="ms-Esempio1">
+               <msIdentifier>
+                  <settlement>Parma</settlement>
+                  <repository>Archivio immaginario</repository>
+                  <idno>Busta 0, fascicolo 1</idno>
+               </msIdentifier>
+               <msContents>
+                  <summary>Un foglio di quaderno, inchiostro nero con correzioni a matita.</summary>
+                  <msItem n="I">
+                     <locus>c. 1r</locus>
+                     <title>Novembre</title>
+                     <incipit>La nebbia scende lenta sui fossati</incipit>
+                     <explicit>e di una mano che non scrive più.</explicit>
+                  </msItem>
+               </msContents>
+               <history>
+                  <origin><p>Datato <origDate when="1932-11-14">14 novembre 1932</origDate>.</p></origin>
+               </history>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <variantEncoding method="parallel-segmentation" location="internal"/>
+      </encodingDesc>
+      <profileDesc>
+         <handNotes>
+            <handNote xml:id="pen1" medium="inchiostro-nero" scribe="autore">prima stesura e correzioni immediate</handNote>
+            <handNote xml:id="pen2" medium="matita" scribe="autore">revisione successiva</handNote>
+         </handNotes>
+      </profileDesc>
+   </teiHeader>
+   <text>
+      <front>
+         <div>
+            <listWit>
+               <witness xml:id="txt-c">Tc, testo critico</witness>
+               <witness xml:id="txt-1">Tb0, prima stesura</witness>
+               <witness xml:id="txt-2">Tb1, correzioni nella stessa campagna (inchiostro)</witness>
+               <witness xml:id="txt-3">T1, revisione a matita</witness>
+            </listWit>
+         </div>
+      </front>
+      <body>
+         <div type="poem" n="I">
+            <head>
+               <app>
+                  <rdg wit="#txt-c">Novembre</rdg>
+                  <rdg wit="#txt-1 #txt-2" varSeq="1">Nebbia</rdg>
+                  <rdg wit="#txt-3" varSeq="2"><subst><del rend="overstrike" hand="#pen2">Nebbia</del><add place="above" hand="#pen2">Novembre</add></subst></rdg>
+                  <note type="critical">Il titolo «Nebbia» è sostituito a matita con «Novembre».</note>
+               </app>
+            </head>
+            <lg type="stanza" n="1">
+               <l n="1">La nebbia scende lenta sui fossati</l>
+               <l n="2">e <app>
+                     <rdg wit="#txt-c">il pioppo</rdg>
+                     <rdg wit="#txt-1" varSeq="1">l'albero</rdg>
+                     <rdg wit="#txt-2" varSeq="2"><subst><del rend="overstrike" hand="#pen1">l'albero</del><add place="inline" hand="#pen1">il pioppo</add></subst></rdg>
+                     <rdg wit="#txt-3">il pioppo</rdg>
+                  </app> nudo tace nella sera;</l>
+               <l n="3">dalla cascina un lume <app>
+                     <rdg wit="#txt-c">si rivela</rdg>
+                     <rdg wit="#txt-1 #txt-2" varSeq="1">si dichiara</rdg>
+                     <rdg wit="#txt-3" varSeq="2"><subst><del rend="overstrike" hand="#pen2">si dichiara</del><add place="above" hand="#pen2">si rivela</add></subst></rdg>
+                  </app></l>
+               <l n="4">come un pensiero che non trova voce.</l>
+            </lg>
+            <lg type="stanza" n="2">
+               <l n="5">Mia madre chiude i vetri, e nella stanza</l>
+               <l n="6">resta l'odore <app>
+                     <rdg wit="#txt-c">buono</rdg>
+                     <rdg wit="#txt-1" varSeq="1"><space unit="char" quantity="8"/></rdg>
+                     <rdg wit="#txt-2" varSeq="2"><add place="above" type="integration" hand="#pen1">buono</add></rdg>
+                     <rdg wit="#txt-3">buono</rdg>
+                     <note type="critical">Nella prima stesura l'aggettivo manca: resta uno spazio bianco, colmato poi con «buono».</note>
+                  </app> della legna:</l>
+               <l n="7">io guardo <app>
+                     <rdg wit="#txt-c">il campo e il campo</rdg>
+                     <rdg wit="#txt-1" varSeq="1">i campi e i campi</rdg>
+                     <rdg wit="#txt-2" varSeq="2"><subst><del rend="overstrike" hand="#pen1">i campi e i campi</del><add place="inline" hand="#pen1">il campo e il campo</add></subst></rdg>
+                     <rdg wit="#txt-3">il campo e il campo</rdg>
+                  </app> mi rimanda</l>
+               <l n="8">il grigio lungo delle cose fer<supplied reason="damage" resp="#LL">me</supplied>.</l>
+            </lg>
+            <lg type="stanza" n="3">
+               <l n="9">Domani <unclear cert="low">forse</unclear> tornerà il sereno,</l>
+               <l n="10">domani il sole sopra <app>
+                     <rdg wit="#txt-c"><choice><sic>la</sic><corr resp="#LL">le</corr></choice></rdg>
+                     <rdg wit="#txt-1 #txt-2 #txt-3">la</rdg>
+                     <note type="critical">L'autografo ha «la colline»: si corregge l'accordo.</note>
+                  </app> colline;</l>
+               <l n="11">ma questa sera è tutta del silenzi<retrace rend="overwritten" hand="#pen1">o</retrace>
+                  <note type="physical">La -o- finale è ripassata con lo stesso inchiostro.</note></l>
+               <l n="12"><app>
+                     <rdg wit="#txt-c">e di una mano che non scrive più.</rdg>
+                     <rdg wit="#txt-1 #txt-2" varSeq="1">e della mano che non sa scrivere.</rdg>
+                     <rdg wit="#txt-3" varSeq="2"><del rend="overstrike-wavy" hand="#pen2">e della mano che non sa scrivere.</del> <add place="margin" hand="#pen2">e di una mano che non scrive più.</add></rdg>
+                     <note type="critical">Il verso è cassato a matita e riscritto nel margine.</note>
+                  </app></l>
+            </lg>
+            <ab type="colophon"><date when="1932-11-14">14 novembre '32</date></ab>
+         </div>
+      </body>
+   </text>
+</TEI>

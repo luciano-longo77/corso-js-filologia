@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogo degli autografi · corso JavaScript</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header>
+    <p class="occhiello">Corso JavaScript · settimana 3 · il mini-progetto</p>
+    <h1>Catalogo degli autografi</h1>
+    <p id="riepilogo" class="tenue">Gli specimen pubblici degli «Scartafacci» e il file didattico.</p>
+  </header>
+
+  <main>
+    <p id="avviso-js" class="avviso">
+      Se leggi questo riquadro, il JavaScript della pagina non è partito. Di solito vuol dire
+      che hai aperto il file con un doppio clic (serve il server: dalla cartella del corso,
+      <code>python3 strumenti/server.py</code>), oppure che in <code>esercizi.js</code>
+      c'è un errore di sintassi: apri la console (F12, scheda «Console») per leggerlo.
+    </p>
+
+    <div class="barra">
+      <label for="ricerca">Cerca</label>
+      <input type="search" id="ricerca" placeholder="titolo, sigla, data, collocazione…">
+      <button type="button" id="compatta">Vista compatta</button>
+      <span id="contatore" class="tenue"></span>
+    </div>
+
+    <div id="da-fare" class="avviso nascosto"></div>
+    <ul id="elenco" class="catalogo"></ul>
+  </main>
+
+  <!-- Il JavaScript della pagina. È un modulo: può importare da altri file.
+       Le funzioni vengono dai TUOI esercizi: la pagina si completa man mano che li scrivi. -->
+  <script type="module">
+    import { CATALOGO } from "../../dati/catalogo.js";
+    import * as es from "./esercizi.js";
+
+    // Se siamo arrivati qui, i due import sono andati bene: l'avviso non serve più.
+    document.querySelector("#avviso-js").remove();
+
+    const campo = document.querySelector("#ricerca");
+    const contatore = document.querySelector("#contatore");
+    const pulsante = document.querySelector("#compatta");
+    const daFare = document.querySelector("#da-fare");
+    const mancanti = [];
+
+    // Esegue un pezzo della pagina. Se usa un esercizio ancora «tocca a te», annota che
+    // cosa manca e restituisce false invece di bloccare tutto. try/catch lo vedrai bene
+    // nella settimana 5: qui basta sapere che «prova, e se c'è un errore fai quest'altro».
+    function prova(cheCosa, azione) {
+      try {
+        azione();
+        return true;
+      } catch (errore) {
+        if (errore.message === "tocca a te") {
+          mancanti.push(cheCosa);
+        } else {
+          // Un errore vero nel tuo codice: lo mostro nella pagina e nella console.
+          console.error(errore);
+          const riquadro = document.createElement("p");
+          riquadro.className = "avviso errore";
+          riquadro.textContent = `${cheCosa}: il tuo codice ha lanciato un errore. ${errore.name}: ${errore.message}`;
+          daFare.before(riquadro);
+        }
+        return false;
+      }
+    }
+
+    // 1. Il riepilogo sotto il titolo (giorno 2: conta).
+    prova("il riepilogo (giorno 2, conta)", () => {
+      const quanti = es.conta(CATALOGO.length, "componimento", "componimenti");
+      document.querySelector("#riepilogo").textContent = `${quanti} nel catalogo: sei specimen pubblici e un file didattico.`;
+    });
+
+    // 2. L'elenco con la ricerca (giorno 5). Se non c'è ancora, l'elenco fisso (giorno 3).
+    const conRicerca = prova("la ricerca (giorno 5)", () => {
+      es.avviaRicerca(campo, document.querySelector("#elenco"), contatore, CATALOGO);
+    });
+    if (!conRicerca) {
+      document.querySelector("#elenco").replaceChildren();
+      campo.disabled = true;
+      prova("l'elenco delle schede (giorno 3, elencoCatalogo)", () => {
+        const nuovo = es.elencoCatalogo(CATALOGO);
+        nuovo.id = "elenco";
+        document.querySelector("#elenco").replaceWith(nuovo);
+      });
+    }
+
+    // 3. Il pulsante della vista compatta (giorno 4, alterna).
+    const conPulsante = prova("il pulsante «Vista compatta» (giorno 4, alterna)", () => {
+      es.alterna(pulsante, document.querySelector("#elenco"), "compatto");
+    });
+    if (!conPulsante) pulsante.disabled = true;
+
+    // 4. Che cosa manca ancora.
+    if (mancanti.length > 0) {
+      daFare.textContent = `Questa pagina si completa man mano che scrivi gli esercizi. Mancano ancora: ${mancanti.join("; ")}.`;
+      daFare.classList.remove("nascosto");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novembre · scheda del file didattico</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header>
+    <p class="occhiello">Corso JavaScript · settimana 3 · la scheda di un componimento</p>
+    <h1 id="titolo">Novembre</h1>
+    <p class="avvertenza">Componimento inventato per il corso (il file dati/esempio.xml): non è di Attilio Bertolucci.</p>
+  </header>
+
+  <main>
+    <p id="avviso-js" class="avviso">
+      Se leggi questo riquadro, il JavaScript della pagina non è partito. Di solito vuol dire
+      che hai aperto il file con un doppio clic (serve il server: dalla cartella del corso,
+      <code>python3 strumenti/server.py</code>), oppure che in <code>esercizi.js</code>
+      c'è un errore di sintassi: apri la console (F12, scheda «Console») per leggerlo.
+    </p>
+
+    <section id="descrizione">
+      <h2>Descrizione</h2>
+      <ul class="tenue">
+        <li>Collocazione: <span class="collocazione">Busta 0, fascicolo 1</span></li>
+        <li>Data: <time datetime="1932-11-14">14 novembre 1932</time></li>
+        <li>Supporto: un foglio di quaderno, inchiostro nero con correzioni a matita.</li>
+      </ul>
+    </section>
+
+    <section id="fasi">
+      <h2>Le fasi</h2>
+      <div class="pulsanti-fase">
+        <button type="button" data-fase="txt-c" title="testo critico"><abbr>Tc</abbr></button>
+        <button type="button" data-fase="txt-1" title="prima stesura"><abbr>Tb0</abbr></button>
+        <button type="button" data-fase="txt-2" title="correzioni nella stessa campagna (inchiostro)"><abbr>Tb1</abbr></button>
+        <button type="button" data-fase="txt-3" title="revisione a matita"><abbr>T1</abbr></button>
+      </div>
+      <p class="tenue">Fase scelta: <output id="fase-scelta">nessuna</output></p>
+    </section>
+
+    <section id="testo">
+      <h2>Il testo critico (Tc)</h2>
+      <div class="strofa" data-n="1">
+        <p class="verso" data-n="1">La nebbia scende lenta sui fossati</p>
+        <p class="verso" data-n="2">e <span class="luogo">il pioppo</span> nudo tace nella sera;</p>
+        <p class="verso" data-n="3">dalla cascina un lume <span class="luogo">si rivela</span></p>
+        <p class="verso" data-n="4">come un pensiero che non trova voce.</p>
+      </div>
+      <div class="strofa" data-n="2">
+        <p class="verso" data-n="5">Mia madre chiude i vetri, e nella stanza</p>
+        <p class="verso" data-n="6">resta l'odore <span class="luogo">buono</span> della legna:</p>
+        <p class="verso" data-n="7">io guardo <span class="luogo">il campo e il campo</span> mi rimanda</p>
+        <p class="verso" data-n="8">il grigio lungo delle cose ferme.</p>
+      </div>
+      <div class="strofa" data-n="3">
+        <p class="verso" data-n="9">Domani forse tornerà il sereno,</p>
+        <p class="verso" data-n="10">domani il sole sopra <span class="luogo">le</span> colline;</p>
+        <p class="verso" data-n="11">ma questa sera è tutta del silenzio</p>
+        <p class="verso" data-n="12"><span class="luogo">e di una mano che non scrive più.</span></p>
+      </div>
+    </section>
+
+    <section id="note">
+      <h2>Note</h2>
+      <button type="button" id="mostra-note">Mostra o nascondi le note</button>
+      <ul id="elenco-note" class="nascosto">
+        <li>Titolo: «Nebbia» è sostituito a matita con «Novembre».</li>
+        <li>v. 6: nella prima stesura l'aggettivo manca: resta uno spazio bianco, colmato poi con «buono».</li>
+        <li>v. 10: l'autografo ha «la colline»: si corregge l'accordo.</li>
+        <li>v. 12: il verso è cassato a matita e riscritto nel margine.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Il JavaScript della pagina: un modulo, che prende due funzioni dai tuoi esercizi
+       (giorno 4). Finché non le hai scritte, i pulsanti non fanno niente. -->
+  <script type="module">
+    import { alterna, selezionaFase } from "./esercizi.js";
+
+    // Se siamo arrivati qui, il modulo è partito: l'avviso non serve più.
+    document.querySelector("#avviso-js").remove();
+
+    // try/catch (settimana 5): prova a eseguire; se l'esercizio è ancora
+    // «tocca a te», lo dice nella console invece di bloccare la pagina.
+    function prova(nome, azione) {
+      try {
+        azione();
+      } catch (errore) {
+        if (errore.message !== "tocca a te") throw errore;
+        console.log(`scheda.html: ${nome} non è ancora scritta (giorno 4)`);
+        return false;
+      }
+      return true;
+    }
+
+    prova("selezionaFase", () => {
+      selezionaFase(document.querySelector(".pulsanti-fase"), document.querySelector("#fase-scelta"));
+    });
+
+    const note = document.querySelector("#elenco-note");
+    const pulsanteNote = document.querySelector("#mostra-note");
+    if (!prova("alterna", () => alterna(pulsanteNote, note))) {
+      note.classList.remove("nascosto");   // senza alterna, le note restano visibili
+      pulsanteNote.disabled = true;
+    }
+  </script>
+</body>
+</html>

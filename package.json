@@ -1,0 +1,14 @@
+{
+  "name": "corso-js-filologia",
+  "private": true,
+  "description": "Corso JavaScript per la filologia digitale: strumenti per verificare gli esercizi nel terminale",
+  "type": "module",
+  "scripts": {
+    "test": "node strumenti/verifica-node.mjs",
+    "soluzioni": "node strumenti/verifica-node.mjs --soluzioni",
+    "esercizi:verifica": "node strumenti/genera-esercizi.mjs --verifica"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

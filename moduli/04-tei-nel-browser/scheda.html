@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La scheda di un file TEI · Settimana 4</title>
+<style>
+  body { margin: 0; background: #fbfaf7; color: #1f2328; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 18px 80px; }
+  h1 { font: 600 1.5em Georgia, serif; margin: 0 0 .3em; }
+  h2 { font: 600 1.1em Georgia, serif; margin: 1.4em 0 .4em; }
+  select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid #e3e0d8; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #e3e0d8; vertical-align: top; }
+  th { width: 30%; color: #5b6470; font-weight: 600; }
+  .avviso { background: #fff3c4; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .tenue { color: #5b6470; font-size: .9em; }
+  code { font: 14px ui-monospace, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>La scheda di un file TEI</h1>
+  <p class="tenue">Settimana 4, mini-progetto. Questa pagina usa le <b>tue</b> funzioni di
+    <code>esercizi.js</code> (aggiungi <code>?soluzioni</code> all'indirizzo per usare le soluzioni).
+    Si apre con il server acceso.</p>
+  <p><label>File: <select id="file"></select></label></p>
+  <div id="avviso"></div>
+  <h2>La scheda</h2>
+  <table><tbody id="scheda"></tbody></table>
+  <h2>Le mani dichiarate</h2>
+  <table><tbody id="mani"></tbody></table>
+  <h2>Gli interventi per mano</h2>
+  <table><tbody id="permano"></tbody></table>
+</main>
+
+<script type="module">
+  import { CATALOGO } from "../../dati/catalogo.js";
+
+  // Le tue funzioni, oppure le soluzioni se l'indirizzo contiene ?soluzioni
+  const sorgente = location.search.includes("soluzioni") ? "./soluzioni.js" : "./esercizi.js";
+  const es = await import(sorgente);
+
+  const scelta = document.querySelector("#file");
+  for (const voce of CATALOGO) {
+    const opzione = document.createElement("option");
+    opzione.value = voce.file;
+    opzione.textContent = `${voce.id} · ${voce.titolo}`;
+    scelta.append(opzione);
+  }
+
+  // Aggiunge una riga «nome | valore» a una tabella, sempre con textContent.
+  function riga(tabella, nome, valore) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    const td = document.createElement("td");
+    th.textContent = nome;
+    td.textContent = valore;
+    tr.append(th, td);
+    tabella.append(tr);
+  }
+
+  // Mostra un avviso; «tocca a te» vuol dire che l'esercizio non è ancora scritto.
+  function avvisa(funzione, errore) {
+    const messaggio = errore.message === "tocca a te"
+      ? `${funzione}: esercizio ancora da scrivere in esercizi.js`
+      : `${funzione}: ${errore.name}: ${errore.message}`;
+    const div = document.createElement("div");
+    div.className = "avviso";
+    div.textContent = messaggio;
+    document.querySelector("#avviso").append(div);
+  }
+
+  async function mostra(file) {
+    const tabelle = ["#scheda", "#mani", "#permano"].map(s => document.querySelector(s));
+    for (const t of tabelle) t.replaceChildren();
+    document.querySelector("#avviso").replaceChildren();
+    const [scheda, mani, permano] = tabelle;
+
+    // Caricare il file: è il tema della settimana 5. Per ora prendilo così com'è.
+    const testo = await (await fetch(new URL(`../../dati/${file}`, import.meta.url))).text();
+
+    let doc;
+    try {
+      doc = es.leggiXML(testo);
+    } catch (e) {
+      avvisa("leggiXML", e);
+      return;
+    }
+    try {
+      const s = es.schedaTEI(doc);
+      riga(scheda, "id", s.id);
+      riga(scheda, "titolo", s.titolo);
+      riga(scheda, "data", s.data);
+      riga(scheda, "collocazione", s.collocazione);
+      riga(scheda, "versi", s.versi);
+      riga(scheda, "luoghi con varianti", s.luoghi);
+      riga(scheda, "fasi", s.fasi.map(f => `${f.sigla} (${f.id})`).join(" · "));
+      riga(scheda, "interventi", `${s.interventi.add} aggiunte, ${s.interventi.del} cassature`);
+    } catch (e) {
+      avvisa("schedaTEI", e);
+    }
+    try {
+      const lista = es.maniDichiarate(doc);
+      if (lista.length === 0) riga(mani, "—", "nessuna mano dichiarata in <handNotes>");
+      for (const m of lista) riga(mani, m.id, m.medium ?? "(senza @medium)");
+    } catch (e) {
+      avvisa("maniDichiarate", e);
+    }
+    try {
+      const conti = es.perMano(es.interventi(doc));
+      for (const [mano, n] of Object.entries(conti)) {
+        riga(permano, mano, `${n.add} aggiunte, ${n.del} cassature`);
+      }
+    } catch (e) {
+      avvisa("interventi o perMano", e);
+    }
+  }
+
+  scelta.addEventListener("change", () => mostra(scelta.value));
+  scelta.value = "esempio.xml";
+  mostra(scelta.value);
+</script>
+</body>
+</html>
